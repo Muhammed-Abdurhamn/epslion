@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epsilon Concept B</title>
+<script>try{var t=localStorage.getItem('epTheme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work — precise, technical, fast; built for engineers who think in dn, SDR and codes
+   IDEA   an engineering datasheet and a parts configurator: grid paper, dimension lines, a code that resolves
+   PICTURE the live 2D drawing whose dimensions change as you configure type, size and class
+   COLOUR white, ink, Epsilon gold #C39A45 title strips and actions, pale gold grid zones
+   TYPE   Montserrat throughout, JetBrains Mono only for item codes and dimensions
+   LAYOUT laptop: configurator controls left, drawing + resolved code right; phone: title, drawing, controls */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14120e;--mute:#6a655c;--line:#e7e2d7;--co:#8f6a22;--co2:#7a5a1c;--pale:#faf5ea;--pale2:#efe2c4;--card:#ffffff;--grid:rgba(160,122,44,.10);--gold:#c39a45;--gold2:#b0872f;--mbg:#f1ede4;--qtile:#ffffff;--ok:#0f8a4f;--bad:#c9341f;--ld1:#ffffff;--ld2:#fff}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e0d0b;--ink:#efece6;--mute:#a39d92;--line:#2b2822;--co:#d9b868;--co2:#e6c987;--pale:#1c1912;--pale2:#2c2617;--card:#161410;--grid:rgba(212,175,90,.09);--gold:#d4af5a;--gold2:#e0bf72;--mbg:#24211b;--qtile:#e8e5de;--ok:#4fd18f;--bad:#ff7a66;--ld1:#e8e5de;--ld2:#e8e5de}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e0d0b;--ink:#efece6;--mute:#a39d92;--line:#2b2822;--co:#d9b868;--co2:#e6c987;--pale:#1c1912;--pale2:#2c2617;--card:#161410;--grid:rgba(212,175,90,.09);--gold:#d4af5a;--gold2:#e0bf72;--mbg:#24211b;--qtile:#e8e5de;--ok:#4fd18f;--bad:#ff7a66;--ld1:#e8e5de;--ld2:#e8e5de}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Montserrat,sans-serif;font-weight:700;letter-spacing:-.025em;line-height:1.08;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:2px solid var(--co);outline-offset:2px}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:500;font-size:15px;text-decoration:none;transition:background .2s,border-color .2s,transform .15s,color .2s}
+.btn:hover{border-color:var(--ink)}.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--gold);border-color:var(--gold);color:#17120a}.btn.pri:hover{background:var(--gold2);border-color:var(--gold2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.paper{background-color:var(--pale);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.ep-solid,.ep-line,.ep-tech{display:block;width:100%;height:100%}
+.view{display:none}.view.on{display:block}
+.pt{background:var(--ld1);display:grid;place-items:center;overflow:hidden}
+.pt img{mix-blend-mode:multiply;max-width:84%;max-height:84%;object-fit:contain;display:block}
+.rc .ph.pt,.cr .ph.pt{padding:0}.rc .ph.pt img,.cr .ph.pt img{max-height:78%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.rc:hover .ph.pt img{transform:scale(1.06)}
+.tbl .th.pt,.pal .it .th.pt,.qi .th.pt{border-radius:8px;border:1px solid var(--line)}
+.sheet .bigd .r3.pt{background:transparent}
+.mode{position:relative;flex:none;width:72px;height:38px;border-radius:999px;border:1px solid var(--line);background:var(--mbg);display:flex;align-items:center;justify-content:space-between;padding:0 10px;color:var(--mute);cursor:pointer}
+.mode svg{width:16px;height:16px;position:relative;z-index:1;transition:color .3s}
+.mode .k{position:absolute;top:3px;left:3px;width:30px;height:30px;border-radius:50%;background:var(--gold);box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.mode svg:first-of-type{color:#17120a}
+:root[data-theme=dark] .mode .k{transform:translateX(34px)}:root[data-theme=dark] .mode svg:first-of-type{color:var(--mute)}:root[data-theme=dark] .mode svg:last-of-type{color:#17120a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mode .k{transform:translateX(34px)}:root:not([data-theme=light]) .mode svg:first-of-type{color:var(--mute)}:root:not([data-theme=light]) .mode svg:last-of-type{color:#17120a}}
+.tgl{width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--ink);flex:none}.tgl svg{width:18px;height:18px}
+.sun{display:none}:root[data-theme=dark] .sun{display:block}:root[data-theme=dark] .moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sun{display:block}:root:not([data-theme=light]) .moon{display:none}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+.toast{position:fixed;left:50%;top:84px;transform:translate(-50%,-12px);opacity:0;background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:10px;font-size:14px;z-index:300;transition:.3s cubic-bezier(.2,.8,.2,1);pointer-events:none;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="cbar" role="navigation" aria-label="Design concepts"><style>.cbar{position:relative;z-index:9999;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:7px max(4vw,16px);background:#17120a;font:500 12.5px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;letter-spacing:0}.cbar b{color:#e3c47e;font-weight:600;margin-right:8px;text-decoration:none}.cbar b a{color:inherit;text-decoration:none}.cbar>a{color:#cfc6b4;text-decoration:none;padding:5px 11px;border-radius:999px;transition:background .2s,color .2s}.cbar>a:hover{color:#fff;background:rgba(255,255,255,.08)}.cbar>a[aria-current]{background:#c39a45;color:#17120a;font-weight:600}</style><b><a href="../">Epsilon concepts</a></b><a href="../a/">Concept A · Spec Book</a><a href="../b/" aria-current="page">Concept B · Datasheet</a><a href="../c/">Concept C · Reference</a><a href="../e/">Concept E · Refined live site</a></div>
+
+<style>
+.hd{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.lg{display:block;width:104px;height:48px;background:var(--ink);-webkit-mask:url(img/logo.png) left center/contain no-repeat;mask:url(img/logo.png) left center/contain no-repeat}
+.logo{display:block;text-decoration:none;flex:none}
+.logo .mk{width:30px;height:30px;border-radius:7px;background:var(--gold);color:#17120a;display:grid;place-items:center;font:600 17px Montserrat,sans-serif}
+.logo b{font:600 19px Montserrat,sans-serif;letter-spacing:.02em}
+.nav{display:flex;gap:2px}
+.nav a{padding:9px 12px;border-radius:8px;text-decoration:none;font-size:15px;color:var(--mute);position:relative}
+.nav a:hover{color:var(--ink)}
+.nav a.on{color:var(--ink)}.nav a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:-14px;height:2px;background:var(--co)}
+.cmdk{flex:1;max-width:420px;display:flex;align-items:center;gap:10px;height:42px;padding:0 10px 0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--mute);font-size:15px;text-align:left;transition:border-color .2s}
+.cmdk:hover{border-color:var(--co)}
+.cmdk svg{width:17px;height:17px;flex:none}
+.cmdk span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmdk kbd{font:500 12px "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.hd .sp{flex:1}
+.hd .sign{font-size:15px;color:var(--mute);text-decoration:none}
+@media(max-width:900px){.nav,.hd .sign{display:none}.cmdk kbd{display:none}.cmdk span{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:520px){.cmdk{flex:none;width:44px;padding:0;justify-content:center}.cmdk span{display:none}}
+</style>
+<header class="hd" id="hd"><div class="wrap">
+  <a class="logo" href="#home" aria-label="Epsilon Agencies and Distribution, home"><span class="lg"></span></a>
+  <nav class="nav"><a href="#home" data-nav="home">Configure</a><a href="#catalog" data-nav="catalog">Catalog</a><a href="#boq" data-nav="boq">BOQ import</a></nav>
+  <span class="sp"></span>
+  <button class="cmdk" id="cmdk"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg><span>Search code or size</span><kbd>⌘K</kbd></button>
+  <button class="mode" id="theme" aria-label="Switch light or dark mode" title="Light / dark mode"><span class="k"></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="3.4"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4"/></svg><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg></button>
+  <a class="sign" href="#home">Sign in</a>
+</div></header>
+
+<main>
+<!-- ================= HOME ================= -->
+<section class="view" id="v-home">
+<style>
+.intro{padding:clamp(24px,4vw,44px) 0 18px;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.intro h1{font-size:clamp(30px,3.8vw,48px);max-width:14em}
+.intro p{color:var(--mute);margin:12px 0 0;max-width:38em;font-size:17px}
+.intro .stats{display:flex;gap:28px}
+.intro .stats b{display:block;font:600 26px Montserrat,sans-serif;letter-spacing:-.02em}
+.intro .stats span{font-size:13px;color:var(--mute)}
+.cfg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+.cfg .ctl{padding:clamp(18px,2.6vw,30px);display:flex;flex-direction:column;gap:22px;border-right:1px solid var(--line)}
+.stp h4{margin:0 0 10px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px}
+.stp h4 i{font-style:normal;width:22px;height:22px;border-radius:6px;background:var(--gold);color:#17120a;font:600 12px "JetBrains Mono",monospace;display:grid;place-items:center}
+.stp h4 em{margin-left:auto;font-style:normal;font-weight:400;color:var(--mute);font-size:13px}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ty{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px;line-height:1.2;text-align:center;color:var(--mute);transition:border-color .2s,color .2s,background .2s,transform .2s}
+.ty .ic{width:48px;height:48px;border-radius:8px;color:var(--ink);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.ty:hover{border-color:var(--co);color:var(--ink)}
+.ty:hover .ic{transform:rotate(-8deg) scale(1.06)}
+.ty[aria-pressed=true]{border-color:var(--co);background:var(--pale);color:var(--co);font-weight:600}
+.ty[aria-pressed=true] .ic{color:var(--co)}
+.dnv{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}
+.dnv b{font:600 34px Montserrat,sans-serif;letter-spacing:-.02em}
+.dnv span{color:var(--mute);font-size:14px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:40px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--gold) var(--p,30%),var(--pale2) var(--p,30%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--pale2)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--co)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:7px;background:#fff;border:2px solid var(--gold);margin-top:-9px;box-shadow:0 2px 6px rgba(160,122,44,.35);transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:6px;background:#fff;border:2px solid var(--co)}
+.tk{position:relative;height:16px;font:500 11px "JetBrains Mono",monospace;color:var(--mute)}
+.tk span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.cls{display:flex;flex-wrap:wrap;gap:6px}
+.cls button{min-height:40px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);font-size:13.5px;transition:.18s}
+.cls button:hover{border-color:var(--ink)}
+.cls button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cls button:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.note{font-size:13px;color:var(--co);min-height:1.3em;margin-top:6px}
+.cfg .out{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:520px}
+.drw{position:relative;color:var(--co);padding:6% 10% 4%}
+.drw .tech{position:absolute;right:16px;bottom:16px;width:min(42%,230px);aspect-ratio:1.2;background:var(--card);border:1px solid var(--pale2);border-radius:12px;padding:8px;z-index:2}
+.drw .tech::before{content:"2D sheet";position:absolute;left:10px;top:6px;font:500 11px "JetBrains Mono",monospace;color:var(--mute)}
+.drw .tag{position:absolute;left:16px;top:14px;font:500 12px "JetBrains Mono",monospace;color:var(--co);background:var(--card);border:1px solid var(--pale2);border-radius:6px;padding:4px 8px}
+.drw .ren{position:absolute;left:6%;top:12%;right:30%;bottom:8%;border-radius:16px;border:1px solid var(--pale2)}
+.drw .ren img{max-width:74%;max-height:74%}
+@media(max-width:480px){.drw .ren{right:6%;bottom:30%}.drw .tech{width:46%}}
+.res{border-top:1px solid var(--line);padding:16px clamp(16px,2.4vw,26px) 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;align-items:center}
+.res .fam{font-size:14px;color:var(--mute)}
+.code{font:600 clamp(26px,3vw,36px)/1.1 "JetBrains Mono",monospace;letter-spacing:.02em;display:flex}
+.code span{display:inline-block}
+.res dl{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-top:1px dashed var(--line);padding-top:12px}
+.res dt{font-size:12px;color:var(--mute)}
+.res dd{margin:0;font:600 15px "JetBrains Mono",monospace;white-space:nowrap}
+.res .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:end}
+@media(max-width:900px){.cfg{grid-template-columns:minmax(0,1fr)}.cfg .ctl{border-right:0;border-top:1px solid var(--line);order:2}.cfg .out{min-height:0}.drw{aspect-ratio:1.25}.res{grid-template-columns:minmax(0,1fr)}.res .acts{justify-content:start}}
+@media(max-width:480px){.types{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.ty{font-size:11px;padding:6px 2px}.ty .ic{width:40px;height:40px}.res dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+.sec{padding:clamp(44px,6vw,80px) 0}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.sec-h h2{font-size:clamp(28px,3.2vw,38px)}
+.sec-h p{color:var(--mute);margin:8px 0 0;max-width:38em}
+.rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.rc{border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;background:var(--card);transition:border-color .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.rc:hover{border-color:var(--co);transform:translateY(-3px)}
+.rc .ph{aspect-ratio:1.6;color:var(--co);padding:7% 26%}
+.rc .ph svg{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.rc:hover .ph svg{transform:scale(1.07)}
+.rc .bd{padding:14px 16px;border-top:1px solid var(--line)}
+.rc b{font:600 18px Montserrat,sans-serif;display:flex;justify-content:space-between}
+.rc b span{font:500 13px "JetBrains Mono",monospace;color:var(--co);align-self:center}
+.rc p{margin:4px 0 0;font-size:13.5px;color:var(--mute);line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips a{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;text-decoration:none;transition:.2s}
+.chips a:hover{border-color:var(--co);color:var(--co)}
+.chips a span{color:var(--mute);font-family:"JetBrains Mono",monospace;font-size:12px;margin-left:6px}
+@media(max-width:900px){.rail{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.boq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px}
+.drop{border:1.5px dashed var(--co);border-radius:16px;padding:28px;display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:280px;transition:.2s;cursor:pointer}
+.drop.over{background:var(--pale);transform:scale(1.01)}
+.drop h3{font-size:24px}
+.drop p{margin:0;color:var(--mute);font-size:14.5px}
+.drop .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.bt{border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.bt .hdr{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap}
+.bt .hdr b{font-weight:600}
+.bt .hdr span{font-size:13px;color:var(--mute)}
+.bt .scroll{overflow-x:auto;flex:1}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:left;font-weight:500;color:var(--mute);font-size:12.5px;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.t td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.t tr:last-child td{border-bottom:0}
+table.t .num{text-align:right;font-variant-numeric:tabular-nums}
+.okc{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+.bt .empty{padding:40px 20px;text-align:center;color:var(--mute);font-size:14px}
+.bt tr.new{animation:rowin .4s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes rowin{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:800px){.boq{grid-template-columns:minmax(0,1fr)}}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
+.tl div{border:1px solid var(--line);border-radius:14px;padding:18px;position:relative;background:var(--card)}
+.tl div::before{counter-increment:s;content:counter(s);font:600 13px "JetBrains Mono",monospace;color:#fff;background:var(--co);width:26px;height:26px;border-radius:7px;display:grid;place-items:center;margin-bottom:14px}
+.tl h3{font-size:19px;margin-bottom:6px}
+.tl p{margin:0;font-size:14.5px;color:var(--mute)}
+@media(max-width:800px){.tl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:480px){.tl{grid-template-columns:minmax(0,1fr)}}
+.band{background:var(--gold);color:#17120a}
+.band .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:clamp(32px,4vw,52px);padding-bottom:clamp(32px,4vw,52px)}
+.band h2{font-size:clamp(28px,3.2vw,40px)}
+.band p{margin:8px 0 0;opacity:.85}
+.band .btn{background:#17120a;color:#f3e3b8;border-color:#17120a}
+</style>
+  <div class="wrap">
+    <div class="intro">
+      <div><h1>Configure the fitting. Get the exact code.</h1><p>Pick a type, slide to your pipe size, choose the pressure class. The drawing, dimensions and Epsilon item code update as you go.</p></div>
+      <div class="stats"><div><b>2,161</b><span>live SKUs</span></div><div><b>Ø20–1200</b><span>mm range</span></div><div><b>1 day</b><span>quote turnaround</span></div></div>
+    </div>
+    <div class="cfg">
+      <div class="ctl">
+        <div class="stp"><h4><i>1</i>Fitting type<em id="tyN"></em></h4><div class="types" id="types"></div></div>
+        <div class="stp"><h4><i>2</i>Pipe outside diameter<em id="dnN"></em></h4>
+          <div class="dnv"><b id="dnB">110</b><span>mm · dn</span></div>
+          <input type="range" id="dnR" min="0" max="10" value="0" aria-label="Pipe outside diameter">
+          <div class="tk" id="dnTk"></div></div>
+        <div class="stp"><h4><i>3</i>Pressure class</h4><div class="cls" id="clsB"></div><div class="note" id="note" aria-live="polite"></div></div>
+      </div>
+      <div class="out">
+        <div class="drw paper" id="drw"><span class="tag" id="tag"></span><div class="tech" id="tech"></div><div class="ren pt" id="ren"></div></div>
+        <div class="res">
+          <div><div class="fam" id="rFam"></div><div class="code" id="rCode" aria-live="polite"></div></div>
+          <div class="acts"><button class="btn" id="rOpen">Datasheet</button><button class="btn pri" id="rAdd">Add to quote</button></div>
+          <dl id="rDl"></dl>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec"><div class="wrap">
+    <div class="sec-h"><div><h2>Or browse by category</h2><p>Every category opens a filterable table of individual SKUs, not another page of folders.</p></div><a class="btn" href="#catalog">Open full catalog</a></div>
+    <div class="rail" id="rail"></div>
+    <div class="chips" id="subChips"></div>
+  </div></div>
+
+  <div class="sec paper" id="boq" style="background-color:var(--pale)"><div class="wrap">
+    <div class="sec-h"><div><h2>Import a bill of quantities</h2><p>Drop the CSV your estimator already has. We match each line to an Epsilon code, show what we found, and build the quote.</p></div></div>
+    <div class="boq">
+      <label class="drop" id="drop" style="background:var(--card)">
+        <input type="file" id="boqF" accept=".csv,.txt,.tsv" hidden>
+        <h3>Drop CSV here</h3><p>Any column layout. We look for item codes and the quantity on the same line.</p>
+        <span class="row"><span class="btn" role="button">Choose file</span><button class="btn" type="button" id="boqS">Load sample BOQ</button></span>
+      </label>
+      <div class="bt" style="background:var(--card)">
+        <div class="hdr"><div><b>Matched lines</b><br><span id="boqSum">Nothing imported yet</span></div><button class="btn pri" id="boqAdd" disabled>Add all to quote</button></div>
+        <div class="scroll"><table class="t"><thead><tr><th>Line</th><th>Code</th><th>Item</th><th class="num">Qty</th><th>Status</th></tr></thead><tbody id="boqT"><tr><td colspan="5"><div class="empty">Matched lines appear here, with anything we couldn't find flagged.</div></td></tr></tbody></table></div>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="sec" id="how"><div class="wrap">
+    <div class="sec-h"><div><h2>From drawing to dispatch</h2><p>List prices are open to everyone. Verified trade accounts get commercial pricing.</p></div></div>
+    <div class="tl">
+      <div><h3>Apply</h3><p>Free trade account, verified in about two working days.</p></div>
+      <div><h3>Configure or import</h3><p>Single fittings, or a full BOQ from Excel or CSV.</p></div>
+      <div><h3>Quote in 1 day</h3><p>Commercial pricing back within one business day.</p></div>
+      <div><h3>Dispatch</h3><p>Across Cairo, Giza and Alexandria from Abu El Gheit.</p></div>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap"><div><h2>See commercial pricing on every SKU.</h2><p>Free to register. Verification in about two working days.</p></div><button class="btn" data-toast="Prototype: this opens the trade account application.">Apply for a trade account</button></div></div>
+</section>
+
+<!-- ================= CATALOG ================= -->
+<section class="view" id="v-catalog">
+<style>
+.chd{padding:24px 0 6px;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.chd h1{font-size:clamp(30px,3.4vw,42px)}
+.chd .meta{color:var(--mute);font-size:15px;margin-top:6px;font-variant-numeric:tabular-nums}
+.csearch{display:flex;align-items:center;gap:10px;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 14px;width:min(100%,420px);background:var(--card);transition:border-color .2s,box-shadow .2s}
+.csearch:focus-within{border-color:var(--co);box-shadow:0 0 0 4px color-mix(in srgb,var(--co) 14%,transparent)}
+.csearch svg{width:17px;height:17px;color:var(--mute);flex:none}
+.csearch input{flex:1;border:0;outline:0;background:none;font-size:16px;height:44px}
+.shapes{display:flex;gap:8px;overflow-x:auto;padding:14px 0 12px;scrollbar-width:none;scroll-snap-type:x proximity}
+.shapes::-webkit-scrollbar{display:none}
+.sh{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;height:46px;padding:0 14px 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:14px;transition:.2s;white-space:nowrap}
+.sh .ic{width:32px;height:32px;border-radius:7px}
+.sh span{font:500 12px "JetBrains Mono",monospace;color:var(--mute)}
+.sh:hover{border-color:var(--co)}
+.sh[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#17120a}
+.sh[aria-pressed=true] span{color:#17120a}
+.fbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 0 14px;border-bottom:1px solid var(--line)}
+.dd{position:relative}
+.dd>button{height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:14px;display:flex;align-items:center;gap:6px}
+.dd>button.on{border-color:var(--co);color:var(--co);background:var(--pale)}
+.dd>button::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-left:4px}
+.pop{position:absolute;top:calc(100% + 6px);left:0;z-index:40;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 50px -24px rgba(10,20,60,.4);padding:12px;width:300px;opacity:0;transform:translateY(-4px);pointer-events:none;transition:.18s}
+.dd.open .pop{opacity:1;transform:none;pointer-events:auto}
+.pop .g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.pop .g button{height:34px;border-radius:8px;border:1px solid var(--line);background:var(--card);font:500 12.5px "JetBrains Mono",monospace}
+.pop .g button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#17120a}
+.pop .g button:disabled{opacity:.3}
+.pop .l button{display:flex;width:100%;justify-content:space-between;min-height:38px;align-items:center;border:0;background:none;border-radius:8px;padding:0 8px;font-size:14px}
+.pop .l button:hover{background:var(--pale)}
+.pop .l button[aria-pressed=true]{color:var(--co);font-weight:600}
+.pop .l button span{font:500 12px "JetBrains Mono",monospace;color:var(--mute)}
+.fbar .clr{border:0;background:none;color:var(--co);font-size:14px;text-decoration:underline;padding:8px}
+.fbar .grow{flex:1}
+.vt{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.vt button{height:38px;padding:0 12px;border:0;background:none;font-size:14px;color:var(--mute)}
+.vt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cbody{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;padding:16px 0 80px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.tbl table{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-weight:500;color:var(--mute);font-size:12.5px;padding:10px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--card)}
+.tbl th button{border:0;background:none;padding:0;color:inherit;font:inherit;display:inline-flex;gap:4px;align-items:center}
+.tbl th button.on{color:var(--co)}
+.tbl td{padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl tbody tr{cursor:pointer;transition:background .15s}
+.tbl tbody tr:hover{background:var(--pale)}
+.tbl tbody tr.cur{background:var(--pale);box-shadow:inset 3px 0 0 var(--co)}
+.tbl .th{width:40px;height:40px;color:var(--ink)}
+.tbl .cd{font:600 13.5px "JetBrains Mono",monospace;letter-spacing:.02em}
+.tbl .nm{white-space:normal;min-width:180px;line-height:1.3}
+.tbl .num{text-align:right;font-variant-numeric:tabular-nums}
+.cb{width:20px;height:20px;accent-color:var(--co)}
+.add{height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:500}
+.add:hover{border-color:var(--co);color:var(--co)}
+.more{display:flex;justify-content:center;padding:16px}
+.tbl tr.in{animation:rowin .35s cubic-bezier(.2,.8,.2,1) backwards}
+.prev{position:sticky;top:80px;align-self:start;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.prev .pv{aspect-ratio:1.2;position:relative}
+.prev .pv img{max-width:70%;max-height:70%}
+.prev .bd{padding:14px 16px 16px}
+.prev .bd .fam{font-size:13px;color:var(--mute)}
+.prev .bd .code{font-size:24px;margin:2px 0 10px}
+.prev table{width:100%;font-size:13.5px;border-collapse:collapse;margin-bottom:12px}
+.prev td{padding:6px 0;border-bottom:1px dashed var(--line)}
+.prev td:last-child{text-align:right;font-family:"JetBrains Mono",monospace;font-weight:500}
+.prev .acts{display:flex;gap:8px}.prev .acts .btn{flex:1}
+.fams{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.fams .rc .ph{aspect-ratio:1.5}
+.cempty{padding:56px 20px;text-align:center;color:var(--mute)}
+.cempty h3{color:var(--ink);font-size:22px;margin-bottom:8px}
+.bulk{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);z-index:60;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:14px;transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 20px 40px -14px rgba(0,0,0,.5);font-size:14px}
+.bulk.on{transform:translate(-50%,0)}
+.bulk .btn{min-height:40px}
+.bulk .x{border:0;background:none;color:inherit;opacity:.7;padding:8px;text-decoration:underline;font-size:13px}
+@media(max-width:1100px){.cbody{grid-template-columns:minmax(0,1fr)}.prev{display:none}}
+@media(max-width:700px){.tbl .hide{display:none}}
+</style>
+  <div class="wrap">
+    <div class="chd"><div><h1 id="cT">Catalog</h1><div class="meta" id="cM"></div></div>
+      <label class="csearch"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg><input id="cQ" type="search" placeholder="Code, size or type, such as tee 110" autocomplete="off" aria-label="Filter catalog"></label></div>
+    <div class="shapes" id="shapes" role="group" aria-label="Fitting type"></div>
+    <div class="fbar" id="fbar"></div>
+    <div class="cbody">
+      <div id="cmain"></div>
+      <aside class="prev" id="prev" aria-label="Preview"></aside>
+    </div>
+  </div>
+  <div class="bulk" id="bulk"><span id="bulkN"></span><button class="x" id="bulkX">Clear</button><button class="btn pri" id="bulkAdd">Add to quote</button></div>
+</section>
+
+<!-- ================= PRODUCT ================= -->
+<section class="view" id="v-product">
+<style>
+.strip{background:var(--gold);color:#17120a}
+.strip .wrap{padding-top:18px;padding-bottom:22px}
+.strip .crumb{font-size:13px;opacity:.8;display:flex;gap:6px;flex-wrap:wrap}
+.strip .crumb a{text-decoration:none}.strip .crumb a:hover{text-decoration:underline}
+.strip .row{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-top:12px}
+.strip h1{font-size:clamp(30px,3.6vw,46px)}
+.strip .sub{opacity:.85;margin-top:8px;font-size:15px}
+.strip .cc{font:600 15px "JetBrains Mono",monospace;background:rgba(255,255,255,.35);border:1px solid rgba(23,18,10,.25);border-radius:8px;padding:6px 12px;display:flex;gap:10px;align-items:center}
+.strip .cc button{border:0;background:none;color:#17120a;text-decoration:underline;font:500 12px Montserrat,sans-serif;padding:4px}
+.pb{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;padding:24px 0 60px}
+.sheet{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.sheet .bigd{aspect-ratio:1.5;position:relative;color:var(--co)}
+.sheet .bigd>div{position:absolute;inset:6% 12% 4%;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.sheet .bigd .r3{opacity:0;transform:scale(.96);inset:6% 20%;background:var(--ld2);border-radius:14px}.sheet .bigd .r3 img{mix-blend-mode:multiply;max-width:80%;max-height:80%}
+.sheet .bigd.v3 .r3{opacity:1;transform:none}
+.sheet .bigd.v3 .d2{opacity:0;transform:scale(1.03)}
+.sheet .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-top:1px solid var(--line);gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{height:34px;padding:0 12px;border:0;background:none;font-size:13px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:22px;position:relative;overflow-x:auto}
+.tabs button{border:0;background:none;padding:12px 14px;font-size:15px;color:var(--mute);white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);font-weight:600}
+.tabs .ind{position:absolute;bottom:-1px;height:2px;background:var(--co);transition:left .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1)}
+.panel{padding:18px 0;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.spec{width:100%;border-collapse:collapse;font-size:15px}
+.spec th,.spec td{text-align:left;padding:10px 0;border-bottom:1px solid var(--line)}
+.spec th{font-weight:400;color:var(--mute);width:42%}
+.spec td{font-weight:500}
+.dimt{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.dimt table{width:100%;border-collapse:collapse;font-size:13.5px}
+.dimt th{font-weight:500;color:var(--mute);font-size:12px;padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.dimt td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line);font-family:"JetBrains Mono",monospace;font-size:13px;white-space:nowrap}
+.dimt th:first-child,.dimt td:first-child{text-align:left}
+.dimt tr{cursor:pointer}
+.dimt tbody tr:hover{background:var(--pale)}
+.dimt tr.cur{background:var(--pale);box-shadow:inset 3px 0 0 var(--co)}
+.dls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dls button{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card);transition:border-color .2s}
+.dls button:hover{border-color:var(--co)}
+.dls .f{font:600 11px "JetBrains Mono",monospace;width:44px;height:44px;flex:none;border-radius:8px;background:var(--pale);color:var(--co);display:grid;place-items:center}
+.dls b{display:block;font-weight:500}
+.dls span{font-size:13px;color:var(--mute)}
+.apps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.apps li{border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14.5px}
+.cfgp{position:sticky;top:80px;align-self:start;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:18px;background:var(--card)}
+.cfgp h4{margin:0 0 8px;font-size:13.5px;font-weight:600;display:flex;justify-content:space-between}
+.cfgp h4 span{font-weight:400;color:var(--mute)}
+.cfgp .code{font-size:28px}
+.cfgp .lk{display:flex;gap:10px;align-items:start;background:var(--pale);border-radius:10px;padding:12px;font-size:13.5px}
+.cfgp .lk a{color:var(--co);font-weight:500}
+.qrow{display:flex;gap:8px}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;height:46px}
+.qty button{width:40px;height:44px;border:0;background:none;font-size:18px}
+.qty input{width:46px;text-align:center;border:0;background:none;font:500 16px "JetBrains Mono",monospace;outline:0}
+.qrow .btn.pri{flex:1;min-height:46px}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px dashed var(--line);padding-top:12px}
+.mini span{display:block;font-size:12px;color:var(--mute)}
+.mini b{font:600 15px "JetBrains Mono",monospace;white-space:nowrap}
+.comp{padding:8px 0 70px}
+.comp h2{font-size:clamp(24px,2.8vw,32px);margin-bottom:6px}
+.comp p{color:var(--mute);margin:0 0 18px}
+.crail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cr{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .3s}
+.cr:hover{border-color:var(--co);transform:translateY(-3px)}
+.cr .ph{aspect-ratio:1.5;color:var(--co);padding:8% 26%;cursor:pointer}
+.cr .bd{padding:12px 14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px;flex:1}
+.cr b{font-weight:500;font-size:14.5px;cursor:pointer}
+.cr .r{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px}
+.cr .r span{font:600 12.5px "JetBrains Mono",monospace}
+@media(max-width:1000px){.pb{grid-template-columns:minmax(0,1fr)}.cfgp{position:static;order:-1}.crail{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.dls,.apps{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <div class="strip"><div class="wrap"><div class="crumb" id="pCrumb"></div><div class="row"><div><h1 id="pH"></h1><div class="sub" id="pSub"></div></div><div class="cc"><span id="pCC"></span><button id="pCopy">Copy</button></div></div></div></div>
+  <div class="wrap">
+    <div class="pb">
+      <div>
+        <div class="sheet">
+          <div class="bigd paper v3" id="bigd"><div class="d2" id="pD2"></div><div class="r3" id="pR3" style="display:grid;place-items:center"></div></div>
+          <div class="bar"><span id="pScale"></span><div class="seg" role="group" aria-label="View"><button aria-pressed="true" data-v="3">Photo</button><button aria-pressed="false" data-v="2">2D drawing</button></div></div>
+        </div>
+        <div class="tabs" role="tablist" id="tabs"><button role="tab" aria-selected="true" data-t="spec">Specifications</button><button role="tab" aria-selected="false" data-t="dims">All sizes</button><button role="tab" aria-selected="false" data-t="dl">Downloads</button><button role="tab" aria-selected="false" data-t="app">Applications</button><span class="ind" id="ind"></span></div>
+        <div id="tabP"></div>
+      </div>
+      <aside class="cfgp" id="cfgp"></aside>
+    </div>
+    <div class="comp"><h2>Completes the joint</h2><p id="compP"></p><div class="crail" id="crail"></div></div>
+  </div>
+</section>
+</main>
+
+<style>
+.foot{border-top:1px solid var(--line);padding:36px 0 28px;font-size:14px;color:var(--mute)}
+.foot .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.6fr;gap:24px}
+.foot h5{margin:0 0 10px;color:var(--ink);font-size:14px;font-weight:600}
+.foot a{display:block;text-decoration:none;padding:3px 0}.foot a:hover{color:var(--ink)}
+.foot p{margin:0 0 6px}
+.foot .n{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-size:13px}
+@media(max-width:800px){.foot .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.dock{position:fixed;right:20px;bottom:20px;z-index:120;width:56px;height:56px;border-radius:16px;background:var(--gold);color:#17120a;box-shadow:0 18px 40px -12px rgba(160,122,44,.55);overflow:hidden;transition:width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1),border-radius .45s,background .3s}
+.dock .pill{position:absolute;inset:0;border:0;background:none;color:#17120a;display:grid;place-items:center}
+.dock .pill svg{width:24px;height:24px}
+.dock .pill i{position:absolute;top:8px;right:8px;min-width:20px;height:20px;border-radius:10px;background:#17120a;color:#f3e3b8;font:600 11px "JetBrains Mono",monospace;display:grid;place-items:center;padding:0 5px;font-style:normal}
+.dock .pane{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .25s;background:var(--card);color:var(--ink)}
+.dock.open{width:min(420px,calc(100vw - 24px));height:min(620px,calc(100vh - 100px));border-radius:18px;background:var(--card);box-shadow:0 30px 70px -20px rgba(10,20,60,.5);border:1px solid var(--line)}
+.dock.open .pill{opacity:0;pointer-events:none}
+.dock.open .pane{opacity:1;pointer-events:auto;transition-delay:.18s}
+.pane .h{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.pane .h h3{font-size:20px}
+.pane .h button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:none;display:grid;place-items:center;color:var(--ink)}
+.pane .b{flex:1;overflow:auto;padding:4px 16px}
+.pane .f{padding:14px 16px;border-top:1px solid var(--line)}
+.pane .f .btn{width:100%}
+.qi{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);animation:rowin .3s cubic-bezier(.2,.8,.2,1)}
+.qi .th{width:44px;height:44px;color:var(--co)}
+.qi b{font:600 13px "JetBrains Mono",monospace;display:block}
+.qi span{font-size:12.5px;color:var(--mute);display:block;line-height:1.35}
+.qi .rm{border:0;background:none;padding:2px 0;color:var(--mute);font-size:12px;text-decoration:underline}
+.qi .qty{height:36px}.qi .qty button{width:30px;height:34px;font-size:16px}.qi .qty input{width:34px;font-size:13px}
+.pane .em{text-align:center;padding:40px 10px;color:var(--mute);font-size:14.5px}
+.pane .em .ic{width:90px;height:90px;margin:0 auto 10px;color:var(--co);opacity:.6}
+.pane .ok{text-align:center;padding:40px 10px}
+.pane .ok .c{width:60px;height:60px;border-radius:16px;background:var(--pale);color:var(--co);display:grid;place-items:center;margin:0 auto 14px;font-size:28px}
+.ov{position:fixed;inset:0;z-index:200;background:rgba(8,12,30,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;justify-content:center;align-items:flex-start;padding:10vh 16px 16px;opacity:0;pointer-events:none;transition:opacity .2s}
+.ov.on{opacity:1;pointer-events:auto}
+.pal{width:min(640px,100%);background:var(--card);border-radius:16px;box-shadow:0 40px 80px -20px rgba(0,0,0,.5);overflow:hidden;transform:translateY(-10px) scale(.98);transition:transform .25s cubic-bezier(.2,.8,.2,1);border:1px solid var(--line)}
+.ov.on .pal{transform:none}
+.pal .in{display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--line)}
+.pal .in svg{width:20px;height:20px;color:var(--co);flex:none}
+.pal .in input{flex:1;height:60px;border:0;outline:0;background:none;font-size:18px}
+.pal .in kbd{font:500 12px "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;padding:2px 6px;color:var(--mute)}
+.pal .rs{max-height:min(60vh,480px);overflow:auto;padding:8px}
+.pal .g{font-size:12px;color:var(--mute);padding:10px 10px 6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pal .chip{font:500 12px "JetBrains Mono",monospace;padding:3px 8px;border-radius:6px;background:var(--pale);color:var(--co)}
+.pal .it{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 10px;border-radius:10px;cursor:pointer}
+.pal .it.sel,.pal .it:hover{background:var(--pale)}
+.pal .it .th{width:40px;height:40px;color:var(--co)}
+.pal .it b{font-weight:500;display:block;font-size:15px;line-height:1.25}
+.pal .it span{font-size:13px;color:var(--mute)}
+.pal .it .k{font:600 13px "JetBrains Mono",monospace}
+.pal .ft{display:flex;gap:16px;padding:10px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+.pal .ft kbd{font:500 11px "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:4px;padding:1px 5px;margin-right:4px}
+.pal .none{padding:28px 12px;color:var(--mute);font-size:14.5px;text-align:center}
+</style>
+<footer class="foot"><div class="wrap">
+  <div><h5>Epsilon Agencies and Distribution</h5><p>Cairo-based supplier of PE100 fittings for water, gas and industrial projects.</p></div>
+  <div><h5>Catalog</h5><a href="#catalog">All products</a><a href="#home">Configurator</a><a href="#boq">BOQ import</a></div>
+  <div><h5>Policies</h5><a href="#home">Returns and warranty</a><a href="#home">Terms of sale</a><a href="#home">Privacy policy</a></div>
+  <div><h5>Reach us</h5><p>Sunday to Thursday, 09:00 to 17:00</p><p>Office: Cairo Business Park, New Cairo</p><p>Warehouse: Abu El Gheit, Qalyubia</p></div>
+  <p class="n">Concept B prototype. Category and spigot-family counts and Elbow 90° sizes follow the live catalogue. Other family splits and dimensions are sample values.</p>
+</div></footer>
+
+<div class="dock" id="dock">
+  <button class="pill" id="dockBtn" aria-label="Open quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></svg><i id="dockN">0</i></button>
+  <div class="pane" aria-label="Quote"><div class="h"><div class="q-head"><span class="q-hi" id="dockHi"></span><div><h3>Quotation</h3><small id="dockSub"></small></div></div><button id="dockX" aria-label="Close"></button></div><div class="b" id="qB"></div><div class="f" id="qF"></div></div>
+</div>
+<div class="ov" id="ov"><div class="pal" role="dialog" aria-label="Search">
+  <div class="in"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg><input id="pI" placeholder="Search “elbow 110 PN16”, “G9P050H”, “reducer 160”" autocomplete="off" spellcheck="false" aria-label="Search"><kbd>esc</kbd></div>
+  <div class="rs" id="pR"></div>
+  <div class="ft"><span><kbd>↑↓</kbd>move</span><span><kbd>↵</kbd>open</span><span><kbd>⇧↵</kbd>add to quote</span></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script>
+{
+const E = window.EP, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+document.body.insertAdjacentHTML('afterbegin', E.DEFS);
+const PB = x => `<img src="${E.photo(x)}" alt="">`;
+const nf = n => n.toLocaleString('en-US'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const st = { view: '', ty: 'elbow90', cdn: 110, cc: 'SDR11', grp: 'all', dn: null, pn: null, conn: null, q: '', sort: 'fam', dir: 1, lay: 'table', lim: 30, cur: null, sel: new Set(), pf: 'elbow90', pdn: 110, pc: 'SDR11', pv: '2', tab: 'spec', qty: 1 };
+let tt; const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2400); };
+const famSizes = f => [...new Set(f.cls.flatMap(c => E.sizes(f, c)))].sort((a, b) => a - b);
+const fixCls = (f, dn, c) => E.sizes(f, c).includes(dn) ? c : (f.cls.includes('SDR11') && E.sizes(f, 'SDR11').includes(dn) ? 'SDR11' : f.cls.find(x => E.sizes(f, x).includes(dn)));
+function rollCode(el, code) {
+  const old = el.dataset.c || ''; el.dataset.c = code;
+  el.innerHTML = [...code].map(ch => `<span>${ch}</span>`).join('');
+  if (reduce || !old) return;
+  [...el.children].forEach((s, i) => { if (old[i] !== code[i]) s.animate([{ transform: 'translateY(70%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, delay: i * 22, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }); });
+}
+const addQ = (code, n, from) => { const s = E.byCode(code); E.Q.add(code, n); E.fly(from, $('#dock'), `<div class="pt" style="width:72px;height:72px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)">${PB(s.f)}</div>`); toast(`${n} × ${code} added to quote`); };
+
+/* ---------- configurator (home) ---------- */
+const TYPES = [['elbow90', 'Elbow 90°', 'elbow90'], ['elbow45', 'Elbow 45°', 'elbow45'], ['tee90', 'Equal tee', 'tee'], ['reducerL', 'Reducer', 'reducer'], ['capL', 'End cap', 'cap'], ['stubL', 'Flange adaptor', 'stub'], ['efCoupler', 'EF coupler', 'coupler'], ['saddle', 'Branch saddle', 'saddle']];
+$('#types').innerHTML = TYPES.map(([id, n, s]) => `<button class="ty" data-ty="${id}" aria-pressed="${id === st.ty}"><span class="ic pt">${PB(E.fam(id))}</span>${n}</button>`).join('');
+$('#types').addEventListener('click', e => { const b = e.target.closest('[data-ty]'); if (!b) return; st.ty = b.dataset.ty; const f = E.fam(st.ty), sz = famSizes(f); if (!sz.includes(st.cdn)) st.cdn = sz.reduce((a, d) => Math.abs(d - st.cdn) < Math.abs(a - st.cdn) ? d : a, sz[0]); if (!f.cls.includes(st.cc)) st.cc = f.cls.includes('SDR11') ? 'SDR11' : f.cls[0]; st.cc = fixCls(f, st.cdn, st.cc); renderCfg('type'); });
+$('#dnR').addEventListener('input', e => { const f = E.fam(st.ty), sz = famSizes(f); st.cdn = sz[+e.target.value]; const nc = fixCls(f, st.cdn, st.cc); $('#note').textContent = nc !== st.cc ? `${E.clsLabel(st.cc)} isn't made in dn ${st.cdn}, switched to ${E.clsLabel(nc)}` : ''; st.cc = nc; renderCfg('size'); });
+$('#clsB').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b || b.disabled) return; st.cc = b.dataset.c; $('#note').textContent = ''; renderCfg('cls'); });
+function renderCfg(why) {
+  const f = E.fam(st.ty), sz = famSizes(f), i = sz.indexOf(st.cdn), d = E.dims(f, st.cdn, st.cc), code = E.code(f, st.cdn, st.cc);
+  $$('#types .ty').forEach(b => b.setAttribute('aria-pressed', b.dataset.ty === st.ty));
+  $('#tyN').textContent = f.name;
+  const r = $('#dnR'); r.max = sz.length - 1; r.value = i; r.style.setProperty('--p', (i / (sz.length - 1 || 1) * 100) + '%');
+  $('#dnB').textContent = st.cdn; $('#dnN').textContent = `${sz.length} sizes`;
+  const marks = [0, Math.round((sz.length - 1) / 3), Math.round(2 * (sz.length - 1) / 3), sz.length - 1];
+  $('#dnTk').innerHTML = [...new Set(marks)].map(k => `<span style="left:calc(${k / (sz.length - 1 || 1) * 100}% * .94 + 3%)">${sz[k]}</span>`).join('');
+  $('#clsB').innerHTML = f.cls.map(c => `<button data-c="${c}" aria-pressed="${c === st.cc}" ${E.sizes(f, c).includes(st.cdn) ? '' : 'disabled'}>${E.clsLabel(c)}</button>`).join('');
+  const tech = $('#tech'), set = () => { tech.innerHTML = E.tech(f, d, st.cdn); };
+  set();
+  const ren = $('#ren'); ren.innerHTML = PB(f); if (why === 'type' && !reduce) ren.firstChild.animate([{ opacity: 0, transform: 'scale(.92) rotate(-4deg)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  $('#tag').textContent = `dn ${st.cdn} · ${E.clsLabel(st.cc)}`;
+  $('#rFam').textContent = f.name;
+  rollCode($('#rCode'), code);
+  $('#rDl').innerHTML = [['Height h', d.h + ' mm'], ['z dimension', d.z + ' mm'], ['Weight', d.w + ' kg'], ['Joining', f.conn]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+}
+$('#rAdd').addEventListener('click', e => addQ(E.code(E.fam(st.ty), st.cdn, st.cc), 1, $('#tech')));
+$('#rOpen').addEventListener('click', () => location.hash = 'product-' + E.code(E.fam(st.ty), st.cdn, st.cc));
+
+/* category rail */
+$('#rail').innerHTML = E.CATS.map(c => `<a class="rc" href="#catalog" data-grp="${c.id === 'fittings' ? 'all' : c.id}"><div class="ph pt">${PB(c.id)}</div><div class="bd"><b>${c.name}<span>${nf(c.count)}</span></b><p>${c.desc}</p></div></a>`).join('');
+$('#subChips').innerHTML = E.SUBS.slice(0, 5).map(s => `<a href="#catalog" data-subq="${s.id}">${s.name}<span>${nf(s.count)}</span></a>`).join('');
+$('#rail').addEventListener('click', e => { const a = e.target.closest('[data-grp]'); if (a) { resetF(); st.grp = a.dataset.grp; } });
+$('#subChips').addEventListener('click', e => { const a = e.target.closest('[data-subq]'); if (a) { resetF(); st.grp = 'sub:' + a.dataset.subq; } });
+
+/* BOQ */
+const SAMPLE = 'Line,Description,Code,Qty\n1,Elbow 90 dn110 PN16,G9P110C,24\n2,Equal tee dn110,TP110C,8\n3,Reducer 160x110,RP160C,6\n4,EF coupler dn110,EFC110C,40\n5,End cap dn110,CAP110C,4\n6,Valve chamber cover,VCX200,2\n7,Flange adaptor dn200,FAP200C,6\n8,Backing ring dn200 PN10,BRZ200B,6';
+let boqRows = [];
+function readBoq(txt) {
+  boqRows = [];
+  txt.split(/\r?\n/).forEach((line, n) => { if (!n && /code/i.test(line)) return; const U = line.toUpperCase(); const m = U.match(/\b[A-Z]{1,4}\d?[A-Z]?\d{3}[A-Z]?\b/); if (!line.trim()) return; const s = m && E.byCode(m[0]); const after = m ? line.slice(U.indexOf(m[0]) + m[0].length) : line; const q = +(after.match(/\d+/) || [1])[0]; boqRows.push({ n: boqRows.length + 1, code: m ? m[0] : '—', s, q }); });
+  const ok = boqRows.filter(r => r.s).length;
+  $('#boqSum').textContent = `${ok} of ${boqRows.length} lines matched${boqRows.length - ok ? `, ${boqRows.length - ok} need a look` : ''}`;
+  $('#boqAdd').disabled = !ok;
+  $('#boqT').innerHTML = boqRows.map((r, i) => `<tr class="new" style="animation-delay:${i * 50}ms"><td class="mono">${r.n}</td><td class="mono">${E.esc(r.code)}</td><td>${r.s ? `${E.esc(r.s.f.name)}<br><span style="color:var(--mute);font-size:12.5px">dn ${r.s.dn} · ${E.clsLabel(r.s.c)}</span>` : '<span style="color:var(--mute)">No Epsilon match</span>'}</td><td class="num mono">${r.q}</td><td>${r.s ? '<span class="okc">✓ Matched</span>' : '<span class="bad">Check</span>'}</td></tr>`).join('') || '<tr><td colspan="5"><div class="empty">No lines found in that file.</div></td></tr>';
+}
+const drop = $('#drop');
+['dragenter', 'dragover'].forEach(v => drop.addEventListener(v, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(v => drop.addEventListener(v, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) f.text().then(readBoq); });
+$('#boqF').addEventListener('change', e => { const f = e.target.files[0]; if (f) f.text().then(readBoq); });
+$('#boqS').addEventListener('click', e => { e.preventDefault(); readBoq(SAMPLE); });
+$('#boqAdd').addEventListener('click', e => { boqRows.filter(r => r.s).forEach(r => E.Q.add(r.s.code, r.q)); E.fly(e.currentTarget, $('#dock'), `<div class="pt" style="width:72px;height:72px;border-radius:14px">${PB('elbow90')}</div>`); toast(`${boqRows.filter(r => r.s).length} lines added to quote`); setTimeout(openDock, 700); });
+
+/* ---------- catalog ---------- */
+const GROUPS = [['all', 'All', 'elbow90', () => true], ['elbows', 'Elbows', 'elbow90', f => /elbow90|elbow45/.test(f.shape)], ['tees', 'Tees & crosses', 'tee90', f => /^(tee|rtee|tee45|y|cross|fab)$/.test(f.shape)], ['reducers', 'Reducers', 'reducerL', f => f.shape === 'reducer'], ['caps', 'End caps', 'capL', f => f.shape === 'cap'], ['adaptors', 'Flange adaptors', 'stubL', f => f.shape === 'stub'], ['couplers', 'Couplers', 'efCoupler', f => f.shape === 'coupler'], ['saddles', 'Saddles', 'tapTee', f => f.shape === 'saddle'], ['transitions', 'Transitions', 'trBrass', f => f.shape === 'transition'], ['pipes', 'Pipes', 'pipe', f => f.cat === 'pipes'], ['flanges', 'Backing rings', 'flange', f => f.cat === 'flanges'], ['gaskets', 'Gaskets', 'gasket', f => f.cat === 'gaskets']];
+function resetF() { st.grp = 'all'; st.dn = null; st.pn = null; st.conn = null; st.q = ''; st.lim = 30; st.sel.clear(); }
+function grpPred() { if (st.grp.startsWith('sub:')) { const s = st.grp.slice(4); return f => f.sub === s; } return GROUPS.find(g => g[0] === st.grp)[3]; }
+function rows(skip) {
+  let qp = null, ms = null, pre = null;
+  if (st.q.trim()) { const r = E.search(st.q); qp = r.p; ms = new Set(r.fams); if (/\d/.test(st.q) && /^[a-z]{1,4}\d/i.test(st.q.trim()) && !qp.kw.length) pre = st.q.trim().toUpperCase(); }
+  const gp = skip === 'grp' ? () => true : grpPred();
+  return E.allSkus().filter(s => {
+    if (!gp(s.f)) return false;
+    if (skip !== 'dn' && st.dn && s.dn !== st.dn) return false;
+    if (skip !== 'pn' && st.pn && E.clsPN(s.c) !== st.pn) return false;
+    if (skip !== 'conn' && st.conn && s.f.conn !== st.conn) return false;
+    if (pre) return s.code.startsWith(pre);
+    if (ms && !ms.has(s.f)) return false;
+    if (qp && qp.dn.length && s.dn !== qp.dn[0]) return false;
+    if (qp && qp.pn && E.clsPN(s.c) !== qp.pn) return false;
+    if (qp && qp.sdr && s.c !== 'SDR' + qp.sdr) return false;
+    return true;
+  });
+}
+function renderCatalog(anim) {
+  const all = rows();
+  const srt = { fam: (a, b) => E.F.indexOf(a.f) - E.F.indexOf(b.f) || a.dn - b.dn || a.code.localeCompare(b.code), code: (a, b) => a.code.localeCompare(b.code), dn: (a, b) => a.dn - b.dn || a.code.localeCompare(b.code), pn: (a, b) => E.clsPN(a.c) - E.clsPN(b.c) }[st.sort];
+  all.sort((a, b) => srt(a, b) * st.dir);
+  const gName = st.grp.startsWith('sub:') ? E.sub(st.grp.slice(4)).name : GROUPS.find(g => g[0] === st.grp)[1];
+  $('#cT').textContent = st.grp === 'all' ? 'Catalog' : gName;
+  const fams = new Set(all.map(s => s.f));
+  $('#cM').textContent = `${nf(all.length)} SKUs across ${fams.size} ${fams.size === 1 ? 'family' : 'families'}`;
+  const base = rows('grp');
+  $('#shapes').innerHTML = GROUPS.map(([id, n, s, p]) => { const c = base.filter(x => p(x.f)).length; return `<button class="sh" data-g="${id}" aria-pressed="${st.grp === id}"><span class="ic pt">${PB(s)}</span>${n}<span>${nf(c)}</span></button>`; }).join('');
+  const dnAvail = new Set(rows('dn').map(s => s.dn)), pnRows = rows('pn'), cnRows = rows('conn');
+  const open = $('.dd.open')?.dataset.dd;
+  $('#fbar').innerHTML = `
+    <div class="dd ${open === 'dn' ? 'open' : ''}" data-dd="dn"><button class="${st.dn ? 'on' : ''}">${st.dn ? 'dn ' + st.dn : 'Pipe OD'}</button><div class="pop"><div class="g">${E.DN.map(d => `<button data-dn="${d}" aria-pressed="${st.dn === d}" ${dnAvail.has(d) ? '' : 'disabled'}>${d}</button>`).join('')}</div></div></div>
+    <div class="dd ${open === 'pn' ? 'open' : ''}" data-dd="pn"><button class="${st.pn ? 'on' : ''}">${st.pn ? 'PN ' + st.pn : 'Pressure class'}</button><div class="pop" style="width:240px"><div class="l">${[6, 10, 16, 20, 25].map(p => `<button data-pn="${p}" aria-pressed="${st.pn === p}">PN ${p}<span>${nf(pnRows.filter(s => E.clsPN(s.c) === p).length)}</span></button>`).join('')}</div></div></div>
+    <div class="dd ${open === 'cn' ? 'open' : ''}" data-dd="cn"><button class="${st.conn ? 'on' : ''}">${st.conn || 'Joining'}</button><div class="pop" style="width:240px"><div class="l">${[...new Set(E.F.map(f => f.conn))].map(c => `<button data-cn="${c}" aria-pressed="${st.conn === c}">${c}<span>${nf(cnRows.filter(s => s.f.conn === c).length)}</span></button>`).join('')}</div></div></div>
+    ${st.dn || st.pn || st.conn || st.q || st.grp !== 'all' ? '<button class="clr" data-clr>Clear all</button>' : ''}
+    <span class="grow"></span>
+    <div class="vt" role="group" aria-label="View"><button data-lay="table" aria-pressed="${st.lay === 'table'}">SKU table</button><button data-lay="fam" aria-pressed="${st.lay === 'fam'}">Families</button></div>`;
+  const m = $('#cmain');
+  if (!all.length) { m.innerHTML = `<div class="cempty"><h3>No SKUs match</h3><p>Try another size, or clear a filter.</p><button class="btn" data-clr>Clear all filters</button></div>`; $('#prev').innerHTML = ''; return; }
+  if (st.lay === 'fam') {
+    const fl = [...fams];
+    const html = fl.map(f => { const n = all.filter(s => s.f === f).length, s0 = all.find(s => s.f === f); return `<a class="rc" data-k="${f.id}" href="#product-${s0.code}"><div class="ph pt">${PB(f)}</div><div class="bd"><b>${E.esc(f.name)}</b><p>dn ${f.dn[0]}–${f.dn[1]} · ${n} SKUs</p></div></a>`; }).join('');
+    if (!$('#cmain .fams')) m.innerHTML = '<div class="fams"></div>';
+    const g = $('#cmain .fams'); anim ? E.flip(g, () => g.innerHTML = html) : g.innerHTML = html;
+  } else {
+    const vis = all.slice(0, st.lim);
+    if (!st.cur || !all.some(s => s.code === st.cur)) st.cur = vis[0].code;
+    const arrow = k => st.sort === k ? (st.dir > 0 ? ' ↑' : ' ↓') : '';
+    m.innerHTML = `<div class="tbl"><table><thead><tr><th><input type="checkbox" class="cb" id="selAll" aria-label="Select all shown" ${vis.every(s => st.sel.has(s.code)) ? 'checked' : ''}></th><th></th><th><button data-sort="code" class="${st.sort === 'code' ? 'on' : ''}">Code${arrow('code')}</button></th><th><button data-sort="fam" class="${st.sort === 'fam' ? 'on' : ''}">Product${arrow('fam')}</button></th><th class="num"><button data-sort="dn" class="${st.sort === 'dn' ? 'on' : ''}">dn mm${arrow('dn')}</button></th><th><button data-sort="pn" class="${st.sort === 'pn' ? 'on' : ''}">Class${arrow('pn')}</button></th><th class="hide">Joining</th><th></th></tr></thead><tbody>${vis.map((s, i) => `<tr data-code="${s.code}" class="${s.code === st.cur ? 'cur' : ''} ${anim ? 'in' : ''}" style="${anim ? `animation-delay:${Math.min(i, 14) * 18}ms` : ''}"><td><input type="checkbox" class="cb" data-sel="${s.code}" ${st.sel.has(s.code) ? 'checked' : ''} aria-label="Select ${s.code}"></td><td><div class="th pt">${PB(s.f)}</div></td><td class="cd">${s.code}</td><td class="nm">${E.esc(s.f.name)}</td><td class="num">${s.dn}</td><td>${E.clsLabel(s.c)}</td><td class="hide">${s.f.conn}</td><td><button class="add" data-add="${s.code}">Add</button></td></tr>`).join('')}</tbody></table>${all.length > st.lim ? `<div class="more"><button class="btn" id="more">Show ${Math.min(30, all.length - st.lim)} more of ${nf(all.length - st.lim)}</button></div>` : ''}</div>`;
+    renderPrev();
+  }
+  if (st.lay === 'fam') $('#prev').innerHTML = '';
+  renderBulk();
+}
+function renderPrev() {
+  const s = E.byCode(st.cur); if (!s) return; const d = E.dims(s.f, s.dn, s.c);
+  $('#prev').innerHTML = `<div class="pv pt">${PB(s.f)}</div><div class="bd"><div class="fam">${E.esc(s.f.name)}</div><div class="code" id="pvC"></div><table><tr><td>Pipe OD</td><td>${s.dn} mm</td></tr><tr><td>Class</td><td>${E.clsLabel(s.c)}</td></tr><tr><td>h / z</td><td>${d.h} / ${d.z} mm</td></tr><tr><td>Weight</td><td>${d.w} kg</td></tr><tr><td>Standard</td><td>EN 12201</td></tr></table><div class="acts"><a class="btn" href="#product-${s.code}">Datasheet</a><button class="btn pri" data-add="${s.code}">Add</button></div></div>`;
+  rollCode($('#pvC'), s.code);
+  if (!reduce) $('#prev .pv img').animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' });
+}
+function renderBulk() { const n = st.sel.size; $('#bulk').classList.toggle('on', n > 0 && st.view === 'catalog'); $('#bulkN').textContent = `${n} SKU${n === 1 ? '' : 's'} selected`; }
+$('#shapes').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; st.grp = b.dataset.g; st.lim = 30; renderCatalog(true); b.scrollIntoView?.({ inline: 'nearest', block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); });
+$('#fbar').addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  const dd = t.parentElement.classList.contains('dd') ? t.parentElement : null;
+  if (dd) { const was = dd.classList.contains('open'); $$('.dd').forEach(x => x.classList.remove('open')); if (!was) dd.classList.add('open'); return; }
+  if (t.dataset.dn) { st.dn = st.dn === +t.dataset.dn ? null : +t.dataset.dn; }
+  else if (t.dataset.pn) { st.pn = st.pn === +t.dataset.pn ? null : +t.dataset.pn; }
+  else if (t.dataset.cn) { st.conn = st.conn === t.dataset.cn ? null : t.dataset.cn; }
+  else if (t.dataset.lay) { st.lay = t.dataset.lay; }
+  else if (t.dataset.clr !== undefined) { resetF(); $('#cQ').value = ''; }
+  else return;
+  $$('.dd').forEach(x => x.classList.remove('open'));
+  st.lim = 30; renderCatalog(true);
+});
+document.addEventListener('click', e => { if (!e.target.closest('.dd')) $$('.dd.open').forEach(x => x.classList.remove('open')); });
+$('#cmain').addEventListener('click', e => {
+  const a = e.target.closest('[data-add]'); if (a) { addQ(a.dataset.add, 1, a); return; }
+  if (e.target.matches('[data-sel]')) { const c = e.target.dataset.sel; e.target.checked ? st.sel.add(c) : st.sel.delete(c); renderBulk(); return; }
+  if (e.target.id === 'selAll') { $$('[data-sel]').forEach(x => { x.checked = e.target.checked; e.target.checked ? st.sel.add(x.dataset.sel) : st.sel.delete(x.dataset.sel); }); renderBulk(); return; }
+  const so = e.target.closest('[data-sort]'); if (so) { const k = so.dataset.sort; st.dir = st.sort === k ? -st.dir : 1; st.sort = k; renderCatalog(false); return; }
+  if (e.target.id === 'more') { st.lim += 30; renderCatalog(false); return; }
+  if (e.target.closest('[data-clr]')) { resetF(); $('#cQ').value = ''; renderCatalog(true); return; }
+  const tr = e.target.closest('tr[data-code]'); if (tr) { if (innerWidth <= 1100) { location.hash = 'product-' + tr.dataset.code; return; } st.cur = tr.dataset.code; $$('#cmain tr.cur').forEach(x => x.classList.remove('cur')); tr.classList.add('cur'); renderPrev(); }
+});
+$('#cmain').addEventListener('dblclick', e => { const tr = e.target.closest('tr[data-code]'); if (tr) location.hash = 'product-' + tr.dataset.code; });
+$('#prev').addEventListener('click', e => { const a = e.target.closest('[data-add]'); if (a) addQ(a.dataset.add, 1, a); });
+$('#cQ').addEventListener('input', e => { clearTimeout(st.qt); st.qt = setTimeout(() => { st.q = e.target.value; st.lim = 30; renderCatalog(true); }, 130); });
+$('#bulkX').addEventListener('click', () => { st.sel.clear(); renderCatalog(false); });
+$('#bulkAdd').addEventListener('click', e => { const n = st.sel.size; st.sel.forEach(c => E.Q.add(c, 1)); E.fly(e.currentTarget, $('#dock'), `<div class="pt" style="width:72px;height:72px;border-radius:14px">${PB('elbow90')}</div>`); toast(`${n} SKUs added to quote`); st.sel.clear(); renderCatalog(false); });
+
+/* ---------- product ---------- */
+function renderProduct(full) {
+  const f = E.fam(st.pf), sz = famSizes(f), code = E.code(f, st.pdn, st.pc), d = E.dims(f, st.pdn, st.pc);
+  document.title = code + ' ' + f.name;
+  $('#pCrumb').innerHTML = `<a href="#home">Home</a><span>/</span><a href="#catalog" data-pg="${f.cat === 'fittings' ? 'all' : f.cat}">${E.CATS.find(c => c.id === f.cat).name}</a><span>/</span><a href="#catalog" data-ps="${f.sub}">${f.subName}</a>`;
+  $('#pH').textContent = f.name;
+  $('#pSub').textContent = `${f.conn} · ${E.clsLabel(st.pc)} · dn ${st.pdn} mm`;
+  $('#pCC').textContent = code;
+  $('#pD2').innerHTML = E.tech(f, d, st.pdn);
+  if (full) $('#pR3').innerHTML = PB(f);
+  $('#pScale').textContent = `Sheet 1 of 1 · dimensions in mm · ${d.w} kg`;
+  if (full) {
+    $('#cfgp').innerHTML = `<div><h4>Pipe OD<span id="cfN"></span></h4><div class="dnv"><b id="cfDn"></b><span>mm · dn</span></div><input type="range" id="cfR" min="0" max="${sz.length - 1}" aria-label="Pipe outside diameter"><div class="tk" id="cfTk"></div></div>
+      <div><h4>Pressure class</h4><div class="cls" id="cfC"></div><div class="note" id="cfNote"></div></div>
+      <div><span style="font-size:13px;color:var(--mute)">Item code</span><div class="code" id="cfCode"></div><div class="mini" id="cfMini"></div></div>
+      <div class="lk"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" style="flex:none;color:var(--co)"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M7 9V6a3 3 0 0 1 6 0v3"/></svg><span>List pricing shown. Trade pricing appears after Epsilon verifies your account. <a href="#how">Apply</a></span></div>
+      <div class="qrow"><div class="qty"><button id="qm" aria-label="Fewer">−</button><input id="qv" value="1" inputmode="numeric" aria-label="Quantity"><button id="qp" aria-label="More">+</button></div><button class="btn pri" id="cfAdd">Add to quote</button></div>`;
+    const marks = [0, Math.round((sz.length - 1) / 3), Math.round(2 * (sz.length - 1) / 3), sz.length - 1];
+    $('#cfTk').innerHTML = [...new Set(marks)].map(k => `<span style="left:calc(${k / (sz.length - 1 || 1) * 100}% * .92 + 4%)">${sz[k]}</span>`).join('');
+    st.qty = 1;
+  }
+  const i = sz.indexOf(st.pdn), r = $('#cfR'); r.value = i; r.style.setProperty('--p', (i / (sz.length - 1 || 1) * 100) + '%');
+  $('#cfDn').textContent = st.pdn; $('#cfN').textContent = `${sz.length} sizes`;
+  $('#cfC').innerHTML = f.cls.map(c => `<button data-c="${c}" aria-pressed="${c === st.pc}" ${E.sizes(f, c).includes(st.pdn) ? '' : 'disabled'}>${E.clsLabel(c)}</button>`).join('');
+  rollCode($('#cfCode'), code);
+  $('#cfMini').innerHTML = [['h', d.h + ' mm'], ['z', d.z + ' mm'], ['Weight', d.w + ' kg']].map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
+  renderTab();
+  const relIds = ['elbow90', 'tee90', 'reducerL', 'capL', 'stubL', 'efCoupler', 'flZinc', 'gasket'].filter(x => x !== f.id);
+  const rel = relIds.map(E.fam).map(g => { const c = g.cls.includes(st.pc) ? st.pc : E.pickCls(g, { pn: E.clsPN(st.pc) }); return E.sizes(g, c).includes(st.pdn) ? { g, c, code: E.code(g, st.pdn, c) } : null; }).filter(Boolean).slice(0, 4);
+  $('#compP').textContent = `Matched to dn ${st.pdn} and ${E.clsLabel(st.pc)}.`;
+  $('#crail').innerHTML = rel.map(x => `<div class="cr"><div class="ph pt" data-go="${x.code}">${PB(x.g)}</div><div class="bd"><b data-go="${x.code}">${E.esc(x.g.name)}</b><span style="font-size:13px;color:var(--mute)">dn ${st.pdn} · ${E.clsLabel(x.c)}</span><div class="r"><span>${x.code}</span><button class="add" data-add="${x.code}">Add</button></div></div></div>`).join('');
+}
+function renderTab() {
+  const f = E.fam(st.pf), d = E.dims(f, st.pdn, st.pc), code = E.code(f, st.pdn, st.pc), P = $('#tabP');
+  $$('#tabs [data-t]').forEach(b => b.setAttribute('aria-selected', b.dataset.t === st.tab));
+  const b = $(`#tabs [data-t="${st.tab}"]`), ind = $('#ind'); ind.style.left = b.offsetLeft + 'px'; ind.style.width = b.offsetWidth + 'px';
+  let h = '';
+  if (st.tab === 'spec') h = `<table class="spec">${[['Item code', code], ['Product family', f.name], ['Nominal diameter (dn)', st.pdn + ' mm'], ['Pressure class', E.clsLabel(st.pc)], ['Material', f.cat === 'flanges' ? 'Coated steel / ductile iron' : f.cat === 'gaskets' ? 'EPDM rubber' : 'PE100, high-density polyethylene'], ['Joining method', f.conn], ['Height h', d.h + ' mm'], ['z dimension', d.z + ' mm'], ['Weight', d.w + ' kg'], ['Standards', 'ISO 4427 · EN 12201']].map(([a, v]) => `<tr><th>${a}</th><td>${E.esc(v)}</td></tr>`).join('')}</table>`;
+  if (st.tab === 'dims') { const list = E.skus(f); h = `<div class="dimt"><table><thead><tr><th>Code</th><th>dn mm</th><th>Class</th><th>h mm</th><th>z mm</th><th>kg</th></tr></thead><tbody>${list.map(s => { const x = E.dims(f, s.dn, s.c); return `<tr data-dm="${s.code}" class="${s.code === code ? 'cur' : ''}"><td>${s.code}</td><td>${s.dn}</td><td>${s.c.replace('SDR', 'SDR ')}</td><td>${x.h}</td><td>${x.z}</td><td>${x.w}</td></tr>`; }).join('')}</tbody></table></div><p style="font-size:13px;color:var(--mute)">${list.length} SKUs. Click a row to load it.</p>`; }
+  if (st.tab === 'dl') h = `<div class="dls">${[['PDF', 'Technical datasheet', 'A4 for consultant submittals'], ['STEP', '3D model', 'Native CAD, sign in to unlock'], ['DWG', '2D drawing', 'AutoCAD, sign in to unlock'], ['IGES', '3D exchange', 'Neutral CAD, sign in to unlock']].map(([a, b2, c]) => `<button data-toast="${a === 'PDF' ? 'Prototype: the datasheet PDF downloads here.' : 'Sign in as a registered engineer to unlock CAD files.'}"><span class="f">${a}</span><div><b>${b2}</b><span>${c}</span></div></button>`).join('')}</div>`;
+  if (st.tab === 'app') h = `<ul class="apps"><li>Pressurised potable water and irrigation networks</li><li>Natural gas distribution mains, per ISO 4437 where applicable</li><li>Industrial process lines and slurry transport</li><li>Buried or above-ground PE pipeline construction</li></ul>`;
+  P.innerHTML = `<div class="panel">${h}</div>`;
+  const cur = $('#tabP tr.cur'); if (cur) cur.scrollIntoView({ block: 'nearest' });
+}
+function setP(dn, c, full) { const f = E.fam(st.pf); st.pdn = dn; st.pc = c; history.replaceState(null, '', '#product-' + E.code(f, dn, c)); renderProduct(full); }
+$('#cfgp').addEventListener('input', e => { if (e.target.id === 'cfR') { const f = E.fam(st.pf), dn = famSizes(f)[+e.target.value], nc = fixCls(f, dn, st.pc); $('#cfNote').textContent = nc !== st.pc ? `Switched to ${E.clsLabel(nc)} for dn ${dn}` : ''; setP(dn, nc); } if (e.target.id === 'qv') st.qty = Math.max(1, parseInt(e.target.value) || 1); });
+$('#cfgp').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.c && !b.disabled) { $('#cfNote').textContent = ''; setP(st.pdn, b.dataset.c); } if (b.id === 'qm' || b.id === 'qp') { st.qty = Math.max(1, st.qty + (b.id === 'qp' ? 1 : -1)); $('#qv').value = st.qty; } if (b.id === 'cfAdd') { addQ(E.code(E.fam(st.pf), st.pdn, st.pc), st.qty, $('#pD2')); b.textContent = 'Added ✓'; setTimeout(() => b.textContent = 'Add to quote', 1300); } });
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { st.tab = b.dataset.t; renderTab(); } });
+$('#tabP').addEventListener('click', e => { const r = e.target.closest('[data-dm]'); if (r) { const s = E.byCode(r.dataset.dm); setP(s.dn, s.c); } });
+$$('.seg [data-v]').forEach(b => b.addEventListener('click', () => { $$('.seg [data-v]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#bigd').classList.toggle('v3', b.dataset.v === '3'); }));
+$('#pCopy').addEventListener('click', () => { const c = $('#pCC').textContent; navigator.clipboard?.writeText(c).then(() => toast(c + ' copied'), () => toast(c)); });
+$('#crail').addEventListener('click', e => { const a = e.target.closest('[data-add]'); if (a) { addQ(a.dataset.add, 1, a); return; } const g = e.target.closest('[data-go]'); if (g) { location.hash = 'product-' + g.dataset.go; } });
+$('#pCrumb').addEventListener('click', e => { const a = e.target.closest('a'); if (a?.dataset.pg) { resetF(); st.grp = a.dataset.pg; } if (a?.dataset.ps) { resetF(); st.grp = 'sub:' + a.dataset.ps; } });
+addEventListener('resize', () => { if (st.view === 'product') { const b = $(`#tabs [data-t="${st.tab}"]`), ind = $('#ind'); ind.style.left = b.offsetLeft + 'px'; ind.style.width = b.offsetWidth + 'px'; } });
+
+/* ---------- command palette ---------- */
+let psel = 0;
+const openPal = () => { $('#ov').classList.add('on'); $('#pI').value = ''; renderPal(); setTimeout(() => $('#pI').focus(), 30); };
+const closePal = () => $('#ov').classList.remove('on');
+function renderPal() {
+  const v = $('#pI').value, R = $('#pR'); psel = 0;
+  if (!v.trim()) { R.innerHTML = `<div class="g">Jump to</div>` + [['#catalog', 'elbow90', 'Full catalog', '2,161 SKUs'], ['#boq', 'capL', 'Import a BOQ', 'CSV or Excel export'], ['#home', 'tee90', 'Configurator', 'Type, size, class']].map(([h, s, a, b]) => `<div class="it" data-h="${h}"><div class="th pt">${PB(s)}</div><div><b>${a}</b><span>${b}</span></div><span class="k">↵</span></div>`).join('') + `<div class="g">Try</div>` + ['elbow 110 PN16', 'reducer 160', 'G9P050H', 'tee 63 SDR11'].map(q => `<div class="it" data-q="${q}"><div class="th pt">${PB('elbow45')}</div><div><b>${q}</b><span>Example search</span></div><span class="k">↵</span></div>`).join(''); mark(); return; }
+  const r = E.search(v), p = r.p, ch = [];
+  if (p && !p.code) { p.kw.forEach(k => ch.push(k.trim())); if (p.angle) ch.push(p.angle + '°'); if (p.dn.length) ch.push('dn ' + p.dn[0]); if (p.pn) ch.push('PN ' + p.pn); if (p.sdr) ch.push('SDR ' + p.sdr); }
+  let h = ch.length ? `<div class="g">Understood ${ch.map(c => `<span class="chip">${E.esc(c)}</span>`).join('')}</div>` : '';
+  if (r.skus.length) h += '<div class="g">SKUs</div>' + r.skus.map(s => `<div class="it" data-code="${s.code}"><div class="th pt">${PB(s.f)}</div><div><b>${E.esc(s.f.name)}</b><span>dn ${s.dn} · ${E.clsLabel(s.c)}</span></div><span class="k">${s.code}</span></div>`).join('');
+  if (r.fams.length) h += '<div class="g">Families</div>' + r.fams.slice(0, 5).map(f => `<div class="it" data-fq="${f.id}"><div class="th pt">${PB(f)}</div><div><b>${E.esc(f.name)}</b><span>${f.subName} · dn ${f.dn[0]}–${f.dn[1]}</span></div><span class="k">${f.count}</span></div>`).join('');
+  if (r.fams.length) h += `<div class="it" data-all><div class="th pt">${PB('pipe')}</div><div><b>Show all results in catalog</b><span>Filter the SKU table by “${E.esc(v)}”</span></div><span class="k">→</span></div>`;
+  R.innerHTML = h || `<div class="none">No match for “${E.esc(v)}”. Try a type with a size, or an item code.</div>`;
+  mark();
+}
+const items = () => $$('#pR .it');
+const mark = () => items().forEach((x, i) => x.classList.toggle('sel', i === psel));
+function act(it, add) {
+  if (!it) return; const v = $('#pI').value;
+  if (it.dataset.q) { $('#pI').value = it.dataset.q; renderPal(); return; }
+  closePal();
+  if (it.dataset.h) location.hash = it.dataset.h.slice(1);
+  else if (it.dataset.code) { if (add) addQ(it.dataset.code, 1, $('#cmdk')); else location.hash = 'product-' + it.dataset.code; }
+  else if (it.dataset.fq) { const f = E.fam(it.dataset.fq), p = E.parse(v), c = E.pickCls(f, p), sz = E.sizes(f, c), dn = p.dn[0] && sz.includes(p.dn[0]) ? p.dn[0] : sz[Math.floor(sz.length / 3)]; location.hash = 'product-' + E.code(f, dn, c); }
+  else if (it.dataset.all !== undefined) { resetF(); st.q = v; $('#cQ').value = v; location.hash = 'catalog'; if (st.view === 'catalog') renderCatalog(true); }
+}
+$('#pI').addEventListener('input', renderPal);
+$('#pI').addEventListener('keydown', e => { const n = items().length; if (e.key === 'ArrowDown') { e.preventDefault(); psel = (psel + 1) % n; mark(); items()[psel]?.scrollIntoView({ block: 'nearest' }); } else if (e.key === 'ArrowUp') { e.preventDefault(); psel = (psel - 1 + n) % n; mark(); items()[psel]?.scrollIntoView({ block: 'nearest' }); } else if (e.key === 'Enter') { e.preventDefault(); act(items()[psel], e.shiftKey); } });
+$('#pR').addEventListener('click', e => act(e.target.closest('.it')));
+$('#pR').addEventListener('mousemove', e => { const it = e.target.closest('.it'); if (it) { psel = items().indexOf(it); mark(); } });
+$('#ov').addEventListener('click', e => { if (e.target.id === 'ov') closePal(); });
+$('#cmdk').addEventListener('click', openPal);
+document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k' || (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName))) { e.preventDefault(); openPal(); } if (e.key === 'Escape') { closePal(); closeDock(); } });
+
+/* ---------- quote dock ---------- */
+let qs = 'list';
+const renderQv = E.bindQuote({ root: $('#dock'), body: $('#qB'), foot: $('#qF'), get: () => qs, set: v => qs = v, close: () => closeDock(), toast });
+function renderQ() { $('#dockN').textContent = E.Q.count(); $('#dockSub').textContent = E.Q.items.length ? `${E.Q.items.length} lines · ${E.Q.count()} pieces` : 'Nothing added yet'; renderQv(); }
+const openDock = () => { $('#dock').classList.add('open'); renderQ(); }, closeDock = () => { $('#dock').classList.remove('open'); if (qs === 'done') qs = 'list'; };
+$('#dockHi').innerHTML = E.ic('doc', 18); $('#dockX').innerHTML = E.ic('x', 18);
+$('#dockBtn').addEventListener('click', openDock); $('#dockX').addEventListener('click', closeDock);
+document.addEventListener('quote', () => { $('#dockN').textContent = E.Q.count(); if ($('#dock').classList.contains('open') && qs !== 'done') renderQ(); });
+document.addEventListener('click', e => { const t = e.target.closest('[data-toast]'); if (t) toast(t.dataset.toast); if ($('#dock').classList.contains('open') && e.target.isConnected && !e.target.closest('#dock') && !e.target.closest('[data-add],#rAdd,#cfAdd,#boqAdd,#bulkAdd')) closeDock(); });
+
+$('#theme').addEventListener('click', () => { const r = document.documentElement, cur = r.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'), nx = cur === 'dark' ? 'light' : 'dark'; const go = () => { r.setAttribute('data-theme', nx); try { localStorage.setItem('epTheme', nx); } catch (e) {} }; document.startViewTransition && !reduce ? document.startViewTransition(go) : go(); });
+/* ---------- router ---------- */
+function show(v, after) {
+  const cur = st.view && $('#v-' + st.view), nx = $('#v-' + v);
+  $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === v));
+  const swap = () => { $$('.view').forEach(x => x.classList.toggle('on', x === nx)); st.view = v; after && after(); scrollTo(0, 0); renderBulk(); if (!reduce) nx.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' }); };
+  if (cur === nx) { after && after(); return; }
+  if (cur && !reduce) cur.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140 }).onfinish = swap; else swap();
+}
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1)) || 'home'; closePal();
+  if (h.startsWith('product-')) { const s = E.byCode(h.slice(8)); if (s) { const full = st.view !== 'product' || st.pf !== s.f.id; st.pf = s.f.id; st.pdn = s.dn; st.pc = s.c; if (full) st.tab = 'spec'; show('product', () => renderProduct(full)); return; } }
+  if (h === 'catalog') { show('catalog', () => { $('#cQ').value = st.q; renderCatalog(false); }); return; }
+  document.title = 'Epsilon Concept B';
+  show('home', () => { if (h === 'boq' || h === 'how') setTimeout(() => $('#' + h).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }), 60); });
+}
+addEventListener('hashchange', route);
+renderCfg(); renderQ(); route();
+}
+</script>
+</body>
+</html>

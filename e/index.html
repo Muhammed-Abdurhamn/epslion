@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epsilon Concept E</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work; Concept D (the live Lovable site) kept and refined: same renders, champagne silk, system type
+   IDEA   a premium supplier portal: white cards on champagne, gold as the single accent, navigation that does the work
+   PICTURE the client's own 3D renders, shown large in the hero stage and a sticky scroll story
+   COLOUR champagne gradient + silk glow (as live site), white surfaces, ink #121C26, gold #C39A45 / #8F6A22
+   TYPE   the live site's system stack (SF Pro on Apple, Inter elsewhere)
+   LAYOUT smart sticky header + mega menu; hero card with render stage; sticky story; catalog with tabs + quick view */
+:root{--bg1:#fcfaf4;--bg2:#faf2e6;--white:#ffffff;--panel:#f3f0e9;--ink:#121c26;--mute:#4d5660;--line:rgba(18,29,38,.12);--gold:#c39a45;--gold2:#b0872f;--goldt:#8f6a22;--golds:#f6eedb;--qtile:#ffffff;--bg:#ffffff;--shadow:0 24px 60px -30px rgba(60,40,10,.35)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px}
+body{margin:0;color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,"Segoe UI",system-ui,sans-serif;letter-spacing:-.008em;background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.08;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(18,29,38,.45);background:var(--white);font-weight:600;font-size:14px;text-decoration:none;transition:background .2s,border-color .2s,transform .15s,box-shadow .25s,color .2s}
+.btn:hover{border-color:var(--ink)}.btn:active{transform:scale(.97)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#17120a}
+.btn.gold:hover{background:var(--gold2);border-color:var(--gold2);box-shadow:0 10px 24px -12px var(--gold)}
+.btn.soft{background:var(--panel);border-color:transparent;font-weight:500}
+.btn svg{flex:none}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--goldt)}
+.card{background:var(--white);border-radius:16px;box-shadow:0 1px 0 var(--line),0 20px 50px -34px rgba(60,40,10,.4)}
+.ph{display:grid;place-items:center;background:var(--white);overflow:hidden}
+.ph img{max-width:84%;max-height:84%;object-fit:contain;mix-blend-mode:multiply;display:block}
+.view{display:none}.view.on{display:block}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;background:var(--ink);color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;z-index:300;transition:.3s cubic-bezier(.2,.8,.2,1);pointer-events:none;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* silk glow, as on the live site */
+.silk{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.silk div{position:absolute;inset:-20% -20%;filter:blur(60px)}
+.silk span{position:absolute;border-radius:9999px;mix-blend-mode:multiply}
+.silk .s1{left:4%;top:8%;width:62%;height:38%;background:#e9d5b3;opacity:.55;animation:sk1 26s ease-in-out infinite alternate}
+.silk .s2{left:62%;top:14%;width:46%;height:46%;background:#e6c598;opacity:.55;animation:sk2 30s ease-in-out infinite alternate}
+.silk .s3{left:20%;top:66%;width:66%;height:28%;background:#eee3d7;opacity:.55;animation:sk3 34s ease-in-out infinite alternate}
+.silk .s4{left:38%;top:36%;width:42%;height:28%;background:#d7b894;opacity:.35;animation:sk1 28s ease-in-out infinite alternate-reverse}
+@keyframes sk1{to{transform:translate(6%,4%) rotate(-3deg) scaleX(1.15)}}
+@keyframes sk2{to{transform:translate(-8%,6%) rotate(3deg) scaleY(1.1)}}
+@keyframes sk3{to{transform:translate(5%,-6%) rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="cbar" role="navigation" aria-label="Design concepts"><style>.cbar{position:relative;z-index:9999;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:7px max(4vw,16px);background:#17120a;font:500 12.5px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;letter-spacing:0}.cbar b{color:#e3c47e;font-weight:600;margin-right:8px;text-decoration:none}.cbar b a{color:inherit;text-decoration:none}.cbar>a{color:#cfc6b4;text-decoration:none;padding:5px 11px;border-radius:999px;transition:background .2s,color .2s}.cbar>a:hover{color:#fff;background:rgba(255,255,255,.08)}.cbar>a[aria-current]{background:#c39a45;color:#17120a;font-weight:600}</style><b><a href="../">Epsilon concepts</a></b><a href="../a/">Concept A · Spec Book</a><a href="../b/">Concept B · Datasheet</a><a href="../c/">Concept C · Reference</a><a href="../e/" aria-current="page">Concept E · Refined live site</a></div>
+<div class="silk" aria-hidden="true"><div><span class="s1"></span><span class="s2"></span><span class="s3"></span><span class="s4"></span></div></div>
+
+<style>
+.hd{position:sticky;top:0;z-index:80;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.hd.hide{transform:translateY(-100%)}
+.util{height:34px;display:flex;align-items:center;font-size:12.5px;color:var(--mute);transition:height .3s,opacity .3s;overflow:hidden}
+.util .wrap{display:flex;justify-content:space-between;gap:16px;width:100%}
+.util a{color:var(--goldt);font-weight:600;text-decoration:none}
+.util b{color:var(--ink);font-weight:600}
+.bar{transition:background .3s,box-shadow .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+.bar .wrap{display:flex;align-items:center;gap:22px;height:72px;transition:height .3s}
+.hd.sc .util{height:0;opacity:0}
+.hd.sc .bar{background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);box-shadow:0 8px 30px -20px rgba(40,30,10,.45);border-bottom-color:var(--line)}
+.hd.sc .bar .wrap{height:60px}
+.logo{display:block;width:112px;height:28px;flex:none;background:var(--ink);-webkit-mask:url(img/logo.png) left center/contain no-repeat;mask:url(img/logo.png) left center/contain no-repeat}
+.nav{display:flex;gap:2px;align-items:center}
+.nav>a,.nav>button{display:flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;border:0;background:none;text-decoration:none;font-size:14px;font-weight:500;color:var(--mute);transition:color .2s,background .2s}
+.nav>a:hover,.nav>button:hover,.nav>button[aria-expanded=true],.nav>a.on{color:var(--ink);background:rgba(18,29,38,.05)}
+.nav>button svg{transition:transform .3s}
+.nav>button[aria-expanded=true] svg{transform:rotate(180deg)}
+.sbtn{flex:1;max-width:420px;margin-left:auto;display:flex;align-items:center;gap:10px;height:42px;padding:0 8px 0 14px;border-radius:999px;border:1px solid var(--line);background:var(--white);color:var(--mute);font-size:14px;text-align:left;transition:border-color .2s,box-shadow .2s}
+.sbtn:hover{border-color:var(--gold);box-shadow:0 0 0 4px rgba(195,154,69,.12)}
+.sbtn span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbtn kbd{font:500 11px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:6px;padding:2px 6px;color:var(--mute)}
+.hd .sp{flex:1}
+.hd .sign{font-size:14px;font-weight:500;color:var(--mute);text-decoration:none}
+.qb{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 8px 0 16px;border-radius:999px;border:0;background:var(--ink);color:#fff;font-weight:600;font-size:14px}
+.qb i{font-style:normal;min-width:24px;height:24px;border-radius:12px;background:var(--gold);color:#17120a;font-size:12px;display:grid;place-items:center;padding:0 6px;transition:transform .3s}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--gold),#e3c47e);width:0;transition:width .1s linear}
+.burger{display:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--white);place-items:center}
+.mega{position:absolute;left:0;right:0;top:100%;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.mega.open{opacity:1;transform:none;pointer-events:auto}
+.mega .in{margin-top:8px;padding:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 1.3fr;gap:14px}
+.mc{display:flex;flex-direction:column;gap:8px;text-decoration:none;border-radius:12px;padding:10px;transition:background .2s}
+.mc:hover{background:var(--panel)}
+.mc .ph{aspect-ratio:1.5;border-radius:10px;border:1px solid var(--line)}
+.mc .ph img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.mc:hover .ph img{transform:scale(1.07)}
+.mc b{font-weight:600;font-size:14.5px;display:flex;justify-content:space-between}
+.mc b span{font-weight:500;color:var(--goldt);font-size:12.5px}
+.mc small{display:block;color:var(--mute);font-size:12.5px;line-height:1.4}
+.mc .subs{display:grid;gap:2px;margin-top:2px}
+.mc .subs a{font-size:13px;color:var(--mute);text-decoration:none;display:flex;justify-content:space-between;padding:3px 0}
+.mc .subs a:hover{color:var(--goldt)}
+.feat{border-radius:14px;background:linear-gradient(160deg,#fbf6ea,#f3e6cc);padding:16px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;position:relative;overflow:hidden;min-height:220px}
+.feat img{position:absolute;right:-6%;bottom:-6%;width:66%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.feat:hover img{transform:rotate(-6deg) scale(1.05)}
+.feat h3{font-size:20px;max-width:9em;position:relative}
+.feat p{margin:6px 0 0;color:var(--mute);font-size:13px;position:relative;max-width:12em}
+.feat .btn{align-self:flex-start;position:relative;min-height:36px;font-size:13px}
+.mscrim{position:fixed;inset:0;top:0;background:rgba(18,29,38,.12);opacity:0;pointer-events:none;transition:opacity .25s;z-index:70}
+.mscrim.on{opacity:1;pointer-events:auto}
+@media(max-width:1000px){.nav,.hd .sign{display:none}.burger{display:grid}.util{display:none}}
+@media(max-width:560px){.sbtn kbd{display:none}.qb span{display:none}.qb{padding:0 8px}}
+.mob{position:fixed;inset:0 auto 0 0;width:min(360px,88vw);background:var(--white);z-index:140;transform:translateX(-105%);transition:transform .4s cubic-bezier(.2,.8,.2,1);padding:18px;overflow:auto;box-shadow:30px 0 60px -30px rgba(0,0,0,.3)}
+.mob.open{transform:none}
+.mob a{display:flex;align-items:center;gap:12px;padding:10px 6px;text-decoration:none;border-bottom:1px solid var(--line);font-weight:500}
+.mob a .ph{width:40px;height:40px;border-radius:8px;border:1px solid var(--line)}
+</style>
+<header class="hd" id="hd">
+  <div class="util"><div class="wrap"><span><b>Trade pricing</b> for verified accounts. Free to apply, verified in about 2 working days. <a href="#apply" data-toast="Prototype: this opens the trade account application.">Apply</a></span><span>Sunday to Thursday, 09:00–17:00 · Dispatch across Cairo, Giza and Alexandria</span></div></div>
+  <div class="bar"><div class="wrap">
+    <button class="burger" id="burger" aria-label="Open menu"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+    <a href="#home" aria-label="Epsilon Agencies and Distribution, home"><span class="logo"></span></a>
+    <nav class="nav"><button id="megaBtn" aria-expanded="false" aria-controls="mega">Products <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 4.5 3 3 3-3"/></svg></button><a href="#catalog" data-nav="catalog">Catalog</a><a href="#how">How it works</a><a href="#boq">BOQ import</a></nav>
+    <button class="sbtn" id="sbtn"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 3.5 3.5"/></svg><span id="sph">Search 2,161 fittings, sizes or codes</span><kbd>⌘K</kbd></button>
+    <a class="sign" href="#home">Sign in</a>
+    <button class="qb" id="qbtn" aria-label="Open quotation"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5h7l3.5 3.5v11.5H5z"/><path d="M11.5 2.5V6.5H15.5M7.5 10.5h5M7.5 13.5h3.5"/></svg><span>Quotation</span><i id="qn">0</i></button>
+  </div><div class="prog" id="prog"></div></div>
+  <div class="mega" id="mega" role="region" aria-label="Products menu"><div class="wrap"><div class="card in" id="megaIn"></div></div></div>
+</header>
+<div class="mscrim" id="mscrim"></div>
+<nav class="mob" id="mob" aria-label="Menu"></nav>
+
+<main>
+<!-- ============ HOME ============ -->
+<section class="view" id="v-home">
+<style>
+.hero{padding:clamp(18px,3vw,34px) 0 0}
+.hcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;overflow:hidden}
+.hcopy{padding:clamp(24px,4vw,56px)}
+.hcopy h1{font-size:clamp(30px,3.3vw,44px);margin:14px 0 14px}
+.hcopy p{color:var(--mute);font-size:16px;max-width:30em;margin:0 0 24px}
+.hs{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:5px 5px 5px 18px;background:var(--white);transition:border-color .2s,box-shadow .2s;position:relative}
+.hs:focus-within{border-color:var(--gold);box-shadow:0 0 0 5px rgba(195,154,69,.14)}
+.hs input{flex:1;border:0;outline:0;background:none;height:44px;font-size:16px}
+.hs .btn{min-height:44px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0;align-items:center;font-size:13px;color:var(--mute)}
+.chips button{border:1px solid var(--line);background:var(--white);border-radius:999px;padding:6px 12px;font-size:13px;transition:.2s}
+.chips button:hover{border-color:var(--gold);color:var(--goldt);background:var(--golds)}
+.trust{display:flex;gap:10px;align-items:center;margin-top:24px;padding:12px 14px;border-radius:12px;background:var(--panel);font-size:13px}
+.trust b{font-weight:600}
+.trust a{color:var(--goldt);font-weight:600;margin-left:auto;white-space:nowrap}
+.stage{position:relative;background:radial-gradient(120% 90% at 60% 40%,#fffdf8 0%,#f7eedd 70%,#efe0c2 100%);min-height:480px;overflow:hidden}
+.stage .r{position:absolute;inset:12% 12% 18%;display:grid;place-items:center;opacity:0;transform:scale(.92) rotate(-6deg);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.stage .r.on{opacity:1;transform:none}
+.stage .r img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 30px 30px rgba(60,40,10,.25))}
+.stage .tilt{position:absolute;inset:0;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.stage .lab{position:absolute;left:22px;bottom:20px;right:22px;display:flex;justify-content:space-between;align-items:end;gap:10px}
+.stage .lab b{display:block;font-size:17px;font-weight:600}
+.stage .lab span{font-size:13px;color:var(--mute)}
+.dots{display:flex;gap:6px}
+.dots button{width:8px;height:8px;border-radius:4px;border:0;padding:0;background:rgba(18,29,38,.2);transition:width .35s,background .3s}
+.dots button.on{width:26px;background:var(--gold)}
+@media(max-width:860px){.hcard{grid-template-columns:minmax(0,1fr)}.stage{min-height:340px;order:-1}}
+.mq{overflow:hidden;margin:22px 0 0;mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq div{display:flex;gap:36px;width:max-content;animation:mq 40s linear infinite;font-size:13px;color:var(--mute)}
+.mq span{display:flex;align-items:center;gap:36px;white-space:nowrap}
+.mq span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.sec{padding:clamp(56px,7vw,96px) 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sh h2{font-size:clamp(28px,3.2vw,40px);margin-top:8px}
+.sh p{color:var(--mute);margin:8px 0 0;max-width:36em}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ct{display:flex;flex-direction:column;text-decoration:none;padding:10px;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.ct:hover{transform:translateY(-5px);box-shadow:0 30px 50px -30px rgba(60,40,10,.5)}
+.ct .ph{aspect-ratio:1.25;border-radius:12px;background:linear-gradient(160deg,#fff,#faf4e8)}
+.ct .ph img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.ct:hover .ph img{transform:scale(1.07) rotate(-3deg)}
+.ct .b{padding:14px 8px 8px;display:flex;justify-content:space-between;align-items:center}
+.ct b{font-size:17px;font-weight:600}
+.ct small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.ct .ar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--golds);color:var(--goldt);transition:background .25s,color .25s,transform .3s}
+.ct:hover .ar{background:var(--gold);color:#17120a;transform:translateX(3px)}
+@media(max-width:900px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.story{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.sticky{position:sticky;top:100px;height:min(560px,calc(100vh - 140px));overflow:hidden}
+.sticky .r{position:absolute;inset:10% 10% 16%;display:grid;place-items:center;opacity:0;transform:translateY(30px) scale(.94);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.sticky .r.on{opacity:1;transform:none}
+.sticky .r img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 30px 30px rgba(60,40,10,.22))}
+.sticky .cap{position:absolute;left:20px;top:18px;right:20px;display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.sticky .cap b{color:var(--goldt);font-weight:600}
+.rail{position:absolute;left:20px;right:20px;bottom:18px;height:3px;border-radius:2px;background:rgba(18,29,38,.08)}
+.rail i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--gold);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.steps{display:grid;gap:14px}
+.stp{padding:22px;border-radius:16px;border:1px solid transparent;transition:background .4s,border-color .4s,box-shadow .4s,opacity .4s;opacity:.55;min-height:min(46vh,380px);display:flex;flex-direction:column;justify-content:center}
+.stp.on{background:var(--white);border-color:var(--line);opacity:1;box-shadow:0 20px 50px -34px rgba(60,40,10,.45)}
+.stp .n{font-size:12px;font-weight:600;color:var(--goldt);letter-spacing:.06em}
+.stp h3{font-size:clamp(26px,2.8vw,34px);margin:8px 0 6px}
+.stp p{margin:0 0 14px;color:var(--mute);font-size:16px}
+.stp .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.stp .meta span{font-size:12.5px;border-radius:999px;background:var(--panel);padding:5px 10px}
+.stp .row{display:flex;gap:8px;flex-wrap:wrap}
+.stp .mimg{display:none}
+@media(max-width:860px){.story{grid-template-columns:minmax(0,1fr)}.sticky{display:none}.stp{opacity:1;min-height:0;background:var(--white);border-color:var(--line)}.stp .mimg{display:grid;height:200px;margin-bottom:12px}.stp .mimg img{max-height:100%;max-width:70%}}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.hw{padding:20px;display:flex;flex-direction:column;gap:8px}
+.hw .n{width:40px;height:40px;border-radius:12px;background:var(--golds);color:var(--goldt);display:grid;place-items:center;font-weight:700}
+.hw h3{font-size:18px;margin-top:6px}
+.hw p{margin:0;color:var(--mute);font-size:14px}
+@media(max-width:900px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.how{grid-template-columns:minmax(0,1fr)}}
+.boq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px}
+.drop{border:1.5px dashed rgba(143,106,34,.5);border-radius:16px;padding:26px;display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:260px;background:var(--white);transition:.25s;cursor:pointer}
+.drop.over{background:var(--golds);transform:scale(1.01)}
+.drop h3{font-size:22px}
+.drop p{margin:0;color:var(--mute)}
+.bt{overflow:hidden;display:flex;flex-direction:column}
+.bt .h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bt .h span{display:block;font-size:13px;color:var(--mute)}
+.bt .s{overflow-x:auto;flex:1}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}
+.t th{text-align:left;font-weight:600;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);padding:10px 14px;border-bottom:1px solid var(--line)}
+.t td{padding:9px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+.t tr:last-child td{border-bottom:0}
+.t .n{text-align:right;font-variant-numeric:tabular-nums}
+.t tr.in{animation:rin .4s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes rin{from{opacity:0;transform:translateY(6px)}}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px}
+.ok{color:#2c7a4b;font-weight:600}.bad{color:#c2412d;font-weight:600}
+@media(max-width:800px){.boq{grid-template-columns:minmax(0,1fr)}}
+.big{text-align:center;padding:clamp(40px,6vw,72px) 24px;position:relative;overflow:hidden}
+.big h2{font-size:clamp(30px,4vw,48px)}
+.big p{color:var(--mute);margin:10px 0 24px}
+.big .imgs{display:flex;justify-content:center;gap:clamp(8px,3vw,40px);margin-top:30px}
+.big .imgs img{height:clamp(54px,8vw,96px);object-fit:contain;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.big .imgs img:hover{transform:translateY(-6px) rotate(-4deg)}
+</style>
+  <div class="hero"><div class="wrap">
+    <div class="card hcard rv">
+      <div class="hcopy">
+        <span class="eyebrow">PE100 piping &amp; fittings</span>
+        <h1>Over 2,200 verified SKUs. From Ø20 to Ø1200 mm.</h1>
+        <p>Every fitting class, pressure rating and transition type in one catalog. Check specs with 2D and 3D sheets and request commercial pricing in minutes.</p>
+        <form class="hs" id="heroForm"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#4d5660" stroke-width="1.8"><circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 3.5 3.5"/></svg><input id="heroQ" placeholder="Try “elbow 110 PN16” or a code" aria-label="Search the catalog" autocomplete="off"><button class="btn gold" type="submit">Search</button></form>
+        <div class="chips">Popular <button data-q="elbow 110 PN16">elbow 110 PN16</button><button data-q="reducer 160">reducer 160</button><button data-q="electrofusion coupler">EF coupler</button><button data-q="G9P050H">G9P050H</button></div>
+        <div class="trust"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#8f6a22" stroke-width="1.7"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M7 9V6a3 3 0 0 1 6 0v3"/></svg><span><b>Commercial pricing for verified trade accounts.</b> Free account, verified in about 2 working days.</span><a href="#apply" data-toast="Prototype: this opens the trade account application.">Apply</a></div>
+      </div>
+      <div class="stage" id="stage"><div class="tilt" id="tilt"></div><div class="lab"><div><b id="stN"></b><span id="stT"></span></div><div class="dots" id="stD"></div></div></div>
+    </div>
+    <div class="mq" aria-hidden="true"><div id="mq"></div></div>
+  </div></div>
+
+  <div class="sec"><div class="wrap">
+    <div class="sh rv"><div><span class="eyebrow">Catalog</span><h2>Shop by category</h2><p>Four groups. Each opens straight onto products, with filters ready.</p></div><a class="btn" href="#catalog">Browse all products</a></div>
+    <div class="cats" id="cats"></div>
+  </div></div>
+
+  <div class="sec" style="padding-top:0"><div class="wrap">
+    <div class="sh rv"><div><span class="eyebrow">Built for every joint</span><h2>Six products, one supplier</h2><p>Scroll through the core range. Each one opens its full size table.</p></div></div>
+    <div class="story">
+      <div class="card sticky" id="sticky"><div class="cap"><b id="skN">01 / 06</b><span id="skS"></span></div><div class="rail"><i id="skR"></i></div></div>
+      <div class="steps" id="steps"></div>
+    </div>
+  </div></div>
+
+  <div class="sec" id="how" style="padding-top:0"><div class="wrap">
+    <div class="sh rv"><div><span class="eyebrow">How it works</span><h2>From drawing to dispatch</h2></div></div>
+    <div class="how">
+      <div class="card hw rv"><span class="n">1</span><h3>Apply</h3><p>Free trade account, verified in about two working days.</p></div>
+      <div class="card hw rv"><span class="n">2</span><h3>Build the quotation</h3><p>Single fittings or a full bill of quantities from Excel or CSV.</p></div>
+      <div class="card hw rv"><span class="n">3</span><h3>Get your quote</h3><p>Commercial pricing back within one business day.</p></div>
+      <div class="card hw rv"><span class="n">4</span><h3>Dispatch</h3><p>Across Cairo, Giza and Alexandria.</p></div>
+    </div>
+  </div></div>
+
+  <div class="sec" id="boq" style="padding-top:0"><div class="wrap">
+    <div class="sh rv"><div><span class="eyebrow">BOQ import</span><h2>Drop a bill of quantities</h2><p>Excel or CSV exports. Each line is matched to an Epsilon code.</p></div></div>
+    <div class="boq rv">
+      <label class="drop" id="drop"><input type="file" id="boqF" accept=".csv,.txt,.tsv" hidden><h3>Drop a CSV file here</h3><p>Any column layout. We read the item code and quantity on each line.</p><span class="chips" style="margin:0"><span class="btn soft" role="button">Choose file</span><button class="btn" type="button" id="boqS">Load a sample BOQ</button></span></label>
+      <div class="card bt"><div class="h"><div><b>Matched lines</b><span id="boqSum">Nothing imported yet</span></div><button class="btn gold" id="boqAdd" disabled>Add all to quotation</button></div><div class="s"><table class="t"><thead><tr><th>Code</th><th>Item</th><th class="n">Qty</th><th>Status</th></tr></thead><tbody id="boqT"><tr><td colspan="4" style="text-align:center;color:var(--mute);padding:40px">Matched lines show here, and anything we can't find is flagged.</td></tr></tbody></table></div></div>
+    </div>
+  </div></div>
+
+  <div class="sec" style="padding-top:0"><div class="wrap">
+    <div class="card big rv"><span class="eyebrow">One catalog</span><h2 style="margin-top:10px">2,200+ SKUs. One catalog.</h2><p>Every fitting, flange and pipe, from Ø20 to Ø1200 mm.</p><a class="btn gold" href="#catalog">Explore the complete catalog</a><div class="imgs" id="bigImgs"></div></div>
+  </div></div>
+</section>
+
+<!-- ============ CATALOG ============ -->
+<section class="view" id="v-catalog">
+<style>
+.ctop{padding:26px 0 10px}
+.crumb{font-size:12.5px;color:var(--mute);display:flex;gap:6px;flex-wrap:wrap}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--ink)}
+.ctop h1{font-size:clamp(28px,3.4vw,40px);margin:8px 0 4px}
+.ctop .meta{color:var(--mute);font-size:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none;scroll-snap-type:x proximity}
+.tabs::-webkit-scrollbar{display:none}
+.tb{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;border:1px solid var(--line);background:var(--white);font-size:13.5px;font-weight:500;transition:.2s;white-space:nowrap}
+.tb .ph{width:34px;height:34px;border-radius:50%;background:#faf6ee}
+.tb small{color:var(--mute);font-weight:500}
+.tb:hover{border-color:var(--gold)}
+.tb[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tb[aria-pressed=true] small{color:#e3c47e}
+.tools{position:sticky;top:60px;z-index:20;margin:10px 0 0;padding:10px 0}
+.tools .card{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px}
+.csrch{display:flex;align-items:center;gap:8px;flex:1;min-width:220px;padding:0 12px;border-radius:999px;background:var(--panel)}
+.csrch input{flex:1;border:0;outline:0;background:none;height:40px;font-size:15px}
+.dd{position:relative}
+.dd>button{height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--white);font-size:13.5px;font-weight:500;display:flex;align-items:center;gap:6px}
+.dd>button.on{border-color:var(--gold);background:var(--golds);color:var(--goldt)}
+.pop{position:absolute;top:calc(100% + 8px);left:0;z-index:40;width:300px;padding:10px;opacity:0;transform:translateY(-4px) scale(.98);transform-origin:top left;pointer-events:none;transition:.18s}
+.dd.open .pop{opacity:1;transform:none;pointer-events:auto}
+.pop .g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.pop .g button{height:34px;border-radius:8px;border:1px solid var(--line);background:var(--white);font-size:12.5px;font-variant-numeric:tabular-nums}
+.pop .g button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#17120a}
+.pop .g button:disabled{opacity:.3}
+.pop .l button{display:flex;width:100%;justify-content:space-between;align-items:center;min-height:38px;border:0;background:none;border-radius:8px;padding:0 8px;font-size:14px}
+.pop .l button:hover{background:var(--panel)}
+.pop .l button[aria-pressed=true]{color:var(--goldt);font-weight:600}
+.pop .l span{color:var(--mute);font-size:12.5px}
+.seg{display:flex;background:var(--panel);border-radius:999px;padding:3px}
+.seg button{height:34px;padding:0 12px;border:0;border-radius:999px;background:none;font-size:13px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--white);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.act{display:flex;gap:6px;flex-wrap:wrap;min-height:30px;align-items:center;margin:4px 0 14px}
+.act button{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--golds);color:var(--goldt);border-radius:999px;padding:5px 8px 5px 12px;font-size:12.5px;font-weight:600;animation:pop .3s cubic-bezier(.2,.8,.2,1)}
+.act .clr{background:none;text-decoration:underline;color:var(--mute)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;padding-bottom:80px}
+.pc{display:flex;flex-direction:column;padding:10px;text-decoration:none;position:relative;border:1px solid transparent;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+.pc:hover{transform:translateY(-4px);border-color:rgba(195,154,69,.55);box-shadow:0 30px 50px -32px rgba(60,40,10,.55)}
+.pc .ph{aspect-ratio:1.2;border-radius:12px;background:linear-gradient(160deg,#fff,#faf5ea);position:relative}
+.pc .ph img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pc:hover .ph img{transform:scale(1.07)}
+.pc .tag{position:absolute;left:10px;top:10px;font-size:11px;font-weight:600;background:var(--white);border-radius:999px;padding:4px 9px;color:var(--mute)}
+.pc .qv{position:absolute;left:50%;bottom:12px;transform:translate(-50%,10px);opacity:0;transition:.3s cubic-bezier(.2,.8,.2,1);min-height:36px;font-size:13px;white-space:nowrap}
+.pc:hover .qv,.pc:focus-within .qv{opacity:1;transform:translate(-50%,0)}
+.pc .b{padding:14px 6px 6px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pc b{font-weight:600;font-size:15.5px;line-height:1.3}
+.pc .r{font-size:12.5px;color:var(--mute)}
+.pns{display:flex;gap:4px;flex-wrap:wrap}
+.pns span{font-size:11px;font-weight:600;padding:3px 7px;border-radius:6px;background:var(--panel);color:var(--mute)}
+.pns span.on{background:var(--golds);color:var(--goldt)}
+.pc .ft{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;font-size:13px}
+.pc .ft span{color:var(--goldt);font-weight:600;transition:transform .2s}
+.pc:hover .ft span{transform:translateX(3px)}
+.grid.list{grid-template-columns:minmax(0,1fr);gap:8px}
+.grid.list .pc{flex-direction:row;align-items:center}
+.grid.list .pc .ph{width:120px;aspect-ratio:1;flex:none}
+.grid.list .pc .qv{left:auto;right:16px;bottom:50%;transform:translateY(50%);opacity:1}
+.grid.list .pc .b{flex-direction:row;align-items:center;gap:20px;padding:6px 160px 6px 18px}
+.none{text-align:center;padding:60px 16px;color:var(--mute)}
+.none h3{color:var(--ink);font-size:22px;margin-bottom:6px}
+.qvp{position:fixed;top:10px;right:10px;bottom:10px;width:min(440px,calc(100vw - 20px));z-index:130;transform:translateX(calc(100% + 20px));visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s;display:flex;flex-direction:column;overflow:hidden}
+.qvp.open{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.qvp .ph{height:260px;background:linear-gradient(160deg,#fff,#f7eedd);position:relative}
+.qvp .x{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--white);display:grid;place-items:center}
+.qvp .bd{padding:18px;overflow:auto;flex:1}
+.qvp h3{font-size:22px;margin:6px 0 4px}
+.qvp .code{font-family:ui-monospace,Menlo,monospace;font-weight:600;font-size:15px;display:inline-block;background:var(--panel);padding:4px 10px;border-radius:8px;margin:6px 0 14px}
+.qvp h4{margin:14px 0 8px;font-size:13px;font-weight:600;display:flex;justify-content:space-between}
+.qvp h4 span{color:var(--mute);font-weight:400}
+.dnc{display:flex;flex-wrap:wrap;gap:6px}
+.dnc button{min-width:50px;height:38px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--white);font-size:13px;font-variant-numeric:tabular-nums;transition:.18s}
+.dnc button:hover{border-color:var(--ink)}
+.dnc button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#17120a;transform:translateY(-1px)}
+.dnc button.na{border-style:dashed;color:var(--mute)}
+.cls{display:flex;flex-wrap:wrap;gap:6px}
+.cls button{height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--white);font-size:13px;transition:.18s}
+.cls button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cls button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.qvp .ft{padding:14px 18px;border-top:1px solid var(--line);display:flex;gap:8px}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;height:46px;background:var(--white)}
+.qty button{width:40px;height:44px;border:0;background:none;font-size:18px}
+.qty input{width:42px;border:0;background:none;text-align:center;font-size:15px;font-variant-numeric:tabular-nums;outline:0}
+.qvp .ft .btn.gold{flex:1;min-height:46px}
+.scrim{position:fixed;inset:0;background:rgba(18,29,38,.3);opacity:0;pointer-events:none;transition:.3s;z-index:120}.scrim.on{opacity:1;pointer-events:auto}
+</style>
+  <div class="wrap">
+    <div class="ctop"><div class="crumb"><a href="#home">Home</a>/<span id="cCrumb">Catalog</span></div><h1 id="cT">Product catalog</h1><div class="meta" id="cM"></div></div>
+    <div class="tabs" id="tabs" role="group" aria-label="Category"></div>
+    <div class="tools"><div class="card" id="tools">
+      <label class="csrch"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#4d5660" stroke-width="1.8"><circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 3.5 3.5"/></svg><input id="cQ" type="search" placeholder="Filter by type, size, PN or code" autocomplete="off" aria-label="Filter catalog"></label>
+      <div class="dd" data-dd="dn"><button id="ddDn">Pipe size</button><div class="card pop"><div class="g" id="popDn"></div></div></div>
+      <div class="dd" data-dd="pn"><button id="ddPn">Pressure class</button><div class="card pop" style="width:230px"><div class="l" id="popPn"></div></div></div>
+      <div class="dd" data-dd="cn"><button id="ddCn">Joining</button><div class="card pop" style="width:230px"><div class="l" id="popCn"></div></div></div>
+      <div class="seg" role="group" aria-label="Layout"><button data-lay="grid" aria-pressed="true" aria-label="Grid">Grid</button><button data-lay="list" aria-pressed="false" aria-label="List">List</button></div>
+    </div></div>
+    <div class="act" id="act"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- ============ PRODUCT ============ -->
+<section class="view" id="v-product">
+<style>
+.pw{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);padding:16px 0 40px}
+.gal{position:sticky;top:84px;align-self:start;padding:12px}
+.gal .main{aspect-ratio:1.1;border-radius:12px;background:linear-gradient(160deg,#fff,#f7eedd);position:relative;overflow:hidden}
+.gal .main>div{position:absolute;inset:8%;display:grid;place-items:center;opacity:0;transform:scale(.96);transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.gal .main>div.on{opacity:1;transform:none}
+.gal .main img{max-width:88%;max-height:88%;object-fit:contain}
+.gal .main .tech{color:#8f6a22}
+.gal .main .tech svg{width:100%;height:100%}
+.gal .pill{position:absolute;left:12px;top:12px;z-index:2;font-size:11.5px;font-weight:600;background:var(--white);border-radius:999px;padding:5px 10px;color:var(--mute)}
+.gal .th{display:flex;gap:8px;margin-top:10px}
+.gal .th button{width:76px;height:64px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;padding:6px;transition:border-color .2s,box-shadow .2s;color:#8f6a22}
+.gal .th button[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 3px rgba(195,154,69,.25)}
+.gal .th img{max-width:100%;max-height:100%;mix-blend-mode:multiply}
+.pi h1{font-size:clamp(28px,3.4vw,42px);margin:10px 0 8px}
+.pcode{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.pcode .k{font-family:ui-monospace,Menlo,monospace;font-weight:600;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:8px;padding:5px 10px;display:inline-flex;overflow:hidden}
+.pcode .k span{display:inline-block;white-space:pre}
+.pcode button{border:0;background:none;color:var(--goldt);font-weight:600;font-size:13px;padding:6px}
+.pi .ds{color:var(--mute);margin:14px 0 18px;max-width:36em}
+.pk h4{display:flex;justify-content:space-between;margin:16px 0 8px;font-size:13.5px;font-weight:600}
+.pk h4 span{color:var(--mute);font-weight:400}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 14px}
+.kv>div{padding:12px 14px}
+.kv span{display:block;font-size:12px;color:var(--mute)}
+.kv b{font-weight:600;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lock{display:flex;gap:10px;align-items:flex-start;background:var(--golds);border-radius:12px;padding:12px 14px;font-size:13.5px;margin-bottom:14px}
+.lock a{color:var(--goldt);font-weight:600}
+.buy{display:flex;gap:10px}
+.buy .btn.gold{flex:1;min-height:48px;font-size:15px}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.dl button{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--white);text-align:left;transition:border-color .2s}
+.dl button:hover{border-color:var(--gold)}
+.dl .f{font-size:11px;font-weight:700;width:40px;height:40px;border-radius:8px;background:var(--golds);color:var(--goldt);display:grid;place-items:center;flex:none}
+.dl b{display:block;font-weight:600;font-size:14px}
+.dl span{font-size:12.5px;color:var(--mute)}
+@media(max-width:900px){.pw{grid-template-columns:minmax(0,1fr)}.gal{position:static}}
+@media(max-width:480px){.kv{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kv>div:last-child{display:none}.dl{grid-template-columns:minmax(0,1fr)}}
+.lower{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;padding-bottom:24px}
+.panel{padding:18px}
+.panel h3{font-size:20px}
+.panel .sub{font-size:13.5px;color:var(--mute);margin:4px 0 12px}
+.altw{max-height:340px;overflow:auto}
+.alt{width:100%;border-collapse:collapse;font-size:13.5px}
+.alt th{text-align:left;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);font-weight:600;padding:8px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--white)}
+.alt td{padding:9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.alt tr{cursor:pointer}.alt tbody tr:hover td{color:var(--goldt)}
+.alt tr.cur td{color:var(--goldt);font-weight:600}
+.spec{width:100%;border-collapse:collapse;font-size:14.5px}
+.spec th,.spec td{text-align:left;padding:9px 0;border-bottom:1px solid var(--line)}
+.spec th{font-weight:400;color:var(--mute);width:46%}
+.spec td{font-weight:500}
+.rel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:8px 0 90px}
+@media(max-width:900px){.lower{grid-template-columns:minmax(0,1fr)}.rel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sbar{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:60;display:flex;align-items:center;gap:14px;padding:8px 8px 8px 10px;transition:transform .4s cubic-bezier(.2,.8,.2,1);width:min(680px,calc(100vw - 24px))}
+.sbar.on{transform:translate(-50%,0)}
+.sbar .ph{width:48px;height:48px;border-radius:10px;border:1px solid var(--line);flex:none}
+.sbar .tx{flex:1;line-height:1.3}
+.sbar b{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.sbar span{display:block;font-size:12.5px;color:var(--mute)}
+</style>
+  <div class="wrap">
+    <div class="crumb" id="pCrumb" style="padding-top:22px"></div>
+    <div class="pw">
+      <div class="card gal" id="gal"><span class="pill" id="pPill"></span><div class="main" id="pMain"></div><div class="th" id="pTh"></div></div>
+      <div class="pi" id="pi"></div>
+    </div>
+    <div class="lower">
+      <div class="card panel"><h3>Available sizes</h3><div class="sub" id="altSub"></div><div class="altw"><table class="alt" id="alt"></table></div></div>
+      <div class="card panel"><h3>Specifications</h3><div class="sub">Item data for submittals</div><table class="spec" id="spec"></table></div>
+    </div>
+    <div class="sh" style="margin:28px 0 16px"><div><span class="eyebrow">Frequently specified together</span><h2 id="relT" style="font-size:clamp(24px,2.8vw,32px)">Completes the joint</h2></div></div>
+    <div class="rel" id="rel"></div>
+  </div>
+  <div class="card sbar" id="sbar"><div class="ph" id="sbImg"></div><div class="tx"><b id="sbC"></b><span id="sbN"></span></div><button class="btn gold" id="sbAdd">Add to quotation</button></div>
+</section>
+</main>
+
+<style>
+.foot{padding:40px 0 30px;margin-top:20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute);background:rgba(255,255,255,.5)}
+.foot .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.5fr;gap:24px}
+.foot h5{margin:0 0 10px;color:var(--ink);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.foot a{display:block;text-decoration:none;padding:3px 0}.foot a:hover{color:var(--goldt)}
+.foot p{margin:0 0 6px}
+.foot .n{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:800px){.foot .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.dr{position:fixed;top:10px;right:10px;bottom:10px;width:min(430px,calc(100vw - 20px));z-index:150;transform:translateX(calc(100% + 20px));visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s;display:flex;flex-direction:column;overflow:hidden}
+.dr.open{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.dr .h{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.dr .h h3{font-size:22px}
+.dr .xb{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--white);display:grid;place-items:center}
+.dr .b{flex:1;overflow:auto;padding:4px 18px}
+.dr .f{padding:14px 18px 18px;border-top:1px solid var(--line)}
+.ov{position:fixed;inset:0;z-index:200;background:rgba(18,29,38,.35);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;justify-content:center;align-items:flex-start;padding:10vh 16px 16px;opacity:0;pointer-events:none;transition:opacity .2s}
+.ov.on{opacity:1;pointer-events:auto}
+.pal{width:min(660px,100%);overflow:hidden;transform:translateY(-10px) scale(.98);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.ov.on .pal{transform:none}
+.pal .in{display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--line)}
+.pal .in input{flex:1;height:60px;border:0;outline:0;background:none;font-size:18px}
+.pal .in kbd{font:500 11px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:6px;padding:2px 6px;color:var(--mute)}
+.pal .rs{max-height:min(60vh,480px);overflow:auto;padding:8px}
+.pal .g{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:10px 10px 6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pal .chip{font-size:12px;letter-spacing:0;text-transform:none;padding:3px 8px;border-radius:999px;background:var(--golds);color:var(--goldt)}
+.pal .it{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 10px;border-radius:10px;cursor:pointer}
+.pal .it.sel,.pal .it:hover{background:var(--panel)}
+.pal .it .ph{width:44px;height:44px;border-radius:10px;border:1px solid var(--line)}
+.pal .it b{font-weight:600;display:block;font-size:14.5px;line-height:1.25}
+.pal .it span{font-size:12.5px;color:var(--mute)}
+.pal .it .k{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;font-weight:600}
+.pal .ft{display:flex;gap:16px;padding:10px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+.pal .ft kbd{font:500 11px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:4px;padding:1px 5px;margin-right:4px}
+.pal .none{padding:28px 12px;color:var(--mute);text-align:center}
+</style>
+<footer class="foot"><div class="wrap">
+  <div><span class="logo" style="margin-bottom:12px"></span><p>Cairo-based supplier of PE100 fittings for water, gas and industrial projects.</p></div>
+  <div><h5>Company</h5><a href="#home">About Epsilon</a><a href="#home">Contact</a><a href="#catalog">Catalog</a></div>
+  <div><h5>Policies</h5><a href="#home">Returns and warranty</a><a href="#home">Terms of sale</a><a href="#home">Privacy policy</a></div>
+  <div><h5>Reach us</h5><p>Sunday to Thursday, 09:00–17:00</p><p>Office: Cairo Business Park, New Cairo</p><p>Warehouse: Abu El Gheit, Qalyubia</p></div>
+  <p class="n"><span>© 2026 Epsilon Agencies and Distribution</span><span>Concept E prototype: images, copy and look from the live site. Size lists outside Elbow 90° and dimensions are sample values.</span></p>
+</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="card qvp" id="qvp" aria-label="Quick view"></aside>
+<aside class="card dr" id="dr" aria-label="Quotation"><div class="h"><div class="q-head"><span class="q-hi" id="drHi"></span><div><h3>Quotation</h3><small id="drN"></small></div></div><button class="xb" id="drx" aria-label="Close"></button></div><div class="b" id="drb"></div><div class="f" id="drf"></div></aside>
+<div class="ov" id="ov"><div class="card pal" role="dialog" aria-label="Search"><div class="in"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#8f6a22" stroke-width="1.8"><circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 3.5 3.5"/></svg><input id="pI" placeholder="Search “elbow 110 PN16”, “G9P050H”, “reducer 160”" autocomplete="off" spellcheck="false" aria-label="Search"><kbd>esc</kbd></div><div class="rs" id="pR"></div><div class="ft"><span><kbd>↑↓</kbd>move</span><span><kbd>↵</kbd>open</span><span><kbd>⇧↵</kbd>add to quotation</span></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script>
+{
+const E = window.EP, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const nf = n => n.toLocaleString('en-US'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const st = { view: '', grp: 'all', dn: null, pn: null, conn: null, q: '', lay: 'grid', pf: 'elbow90', pdn: 110, pc: 'SDR11', qty: 1, pv: 0, qv: null };
+let tt; const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2400); };
+const RENDER = { elbow90: 'r-elbow90', efCoupler: 'r-efcoupler', flZinc: 'r-flange', flPP: 'r-flange', flDI: 'r-flange', reducerL: 'r-reducer', pePipe: 'r-hdpe', pvcPipe: 'r-upvc' };
+const P = (x, alt = '') => `<img src="${E.photo(x)}" alt="${E.esc(alt)}">`;
+const famSizes = f => [...new Set(f.cls.flatMap(c => E.sizes(f, c)))].sort((a, b) => a - b);
+const fixCls = (f, dn, c) => E.sizes(f, c).includes(dn) ? c : (f.cls.includes('SDR11') && E.sizes(f, 'SDR11').includes(dn) ? 'SDR11' : f.cls.find(x => E.sizes(f, x).includes(dn)));
+const defDn = (f, c) => { const s = E.sizes(f, c); return s.includes(110) ? 110 : s[Math.floor(s.length / 3)]; };
+const fly = (from, f) => E.fly(from, $('#qbtn'), `<div class="ph" style="width:72px;height:72px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.2)">${P(f)}</div>`);
+const addQ = (code, n, from) => { const s = E.byCode(code); E.Q.add(code, n); fly(from, s.f); toast(`${n} × ${code} added to your quotation`); };
+function roll(el, s) { const o = el.dataset.c || ''; el.dataset.c = s; el.innerHTML = [...s].map(ch => `<span>${ch}</span>`).join(''); if (reduce || !o) return; [...el.children].forEach((x, i) => { if (o[i] !== s[i]) x.animate([{ transform: 'translateY(80%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, delay: i * 20, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }); }); }
+
+/* ---------- header: shrink, progress, smart hide, mega menu ---------- */
+let lastY = 0;
+function onScroll() {
+  const y = scrollY, hd = $('#hd'), max = document.documentElement.scrollHeight - innerHeight;
+  hd.classList.toggle('sc', y > 12);
+  $('#prog').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+  const down = y > lastY + 6, up = y < lastY - 6;
+  if (y > 500 && down && !$('#mega').classList.contains('open')) hd.classList.add('hide'); else if (up || y < 300) hd.classList.remove('hide');
+  lastY = y;
+  if (st.view === 'home') story(); if (st.view === 'product') { const r = $('#pAdd')?.getBoundingClientRect(); $('#sbar').classList.toggle('on', !!r && r.bottom < 0); }
+}
+addEventListener('scroll', onScroll, { passive: true });
+$('#megaIn').innerHTML = E.CATS.map(c => `<a class="mc" href="#catalog" data-g="c:${c.id}"><div class="ph">${P(c.id, c.name)}</div><b>${c.name}<span>${nf(c.count)}</span></b>${c.id === 'fittings' ? `<div class="subs">${E.SUBS.filter(s => s.cat === 'fittings').map(s => `<a href="#catalog" data-g="${s.id}">${s.name}<span>${nf(s.count)}</span></a>`).join('')}</div>` : `<small>${c.desc}</small>`}</a>`).join('') +
+  `<a class="feat" href="#product-G9P110C"><div><span class="eyebrow">Featured</span><h3 style="margin-top:8px">Elbow 90° Long Spigot</h3><p>A clean turn, built to last. dn 20 to 630, PN 6 to 25.</p></div><img src="img/r-elbow90.png" alt=""><span class="btn gold">View sizes</span></a>`;
+const mega = $('#mega'), mb = $('#megaBtn');
+const openMega = v => { mega.classList.toggle('open', v); mb.setAttribute('aria-expanded', v); $('#mscrim').classList.toggle('on', v); };
+mb.addEventListener('click', () => openMega(!mega.classList.contains('open')));
+let mt; mb.addEventListener('mouseenter', () => { clearTimeout(mt); openMega(true); }); mega.addEventListener('mouseenter', () => clearTimeout(mt));
+[mb, mega].forEach(el => el.addEventListener('mouseleave', () => { mt = setTimeout(() => openMega(false), 220); }));
+$('#mscrim').addEventListener('click', () => openMega(false));
+mega.addEventListener('click', e => { const a = e.target.closest('[data-g]'); if (a) { e.stopPropagation(); resetF(); st.grp = a.dataset.g; openMega(false); if (st.view === 'catalog') renderCatalog(true); else location.hash = 'catalog'; e.preventDefault(); } else if (e.target.closest('a')) openMega(false); });
+$('#mob').innerHTML = `<span class="logo" style="margin:4px 0 14px"></span>${E.CATS.map(c => `<a href="#catalog" data-g="c:${c.id}"><span class="ph">${P(c.id)}</span>${c.name}</a>`).join('')}<a href="#how">How it works</a><a href="#boq">BOQ import</a><a href="#home">Sign in</a>`;
+$('#burger').addEventListener('click', () => { $('#mob').classList.add('open'); $('#scrim').classList.add('on'); });
+$('#mob').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; if (a.dataset.g) { resetF(); st.grp = a.dataset.g; } $('#mob').classList.remove('open'); $('#scrim').classList.remove('on'); });
+
+/* ---------- home ---------- */
+const SHOW = [['elbow90', 'r-elbow90', 'Elbow 90°', 'A clean turn, built to last.', 'G9P110C', 'dn 20–630 · PN 6–25 · Butt fusion'], ['efCoupler', 'r-efcoupler', 'Electrofusion Coupler', 'One weld. A permanent joint.', 'EFC110C', 'dn 20–630 · SDR 11 / 17 · Electrofusion'], ['flPP', 'r-flange', 'PP-Coated Steel Flange', 'Steel strength, sealed against corrosion.', 'BRP110B', 'dn 20–630 · PN 10 / 16 · Backing ring'], ['reducerL', 'r-reducer', 'Reducer', 'A smooth step down the line.', 'RP110C', 'dn 25–630 · PN 6–25 · Butt fusion'], ['pePipe', 'r-hdpe', 'HDPE Pipe', 'Tough, flexible, built for decades underground.', 'PP110C', 'dn 20–800 · 6 m lengths · PE100'], ['pvcPipe', 'r-upvc', 'uPVC Pipe', 'Light, rigid and simple to install.', 'UP110B', 'dn 20–400 · PN 10 / 16 · Socket ends']];
+$('#tilt').innerHTML = SHOW.map((s, i) => `<div class="r ${i ? '' : 'on'}"><img src="img/${s[1]}.png" alt="${s[2]} render"></div>`).join('');
+$('#stD').innerHTML = SHOW.map((s, i) => `<button class="${i ? '' : 'on'}" data-i="${i}" aria-label="${s[2]}"></button>`).join('');
+let si = 0, sTimer;
+function stageTo(i) { si = (i + SHOW.length) % SHOW.length; $$('#tilt .r').forEach((r, k) => r.classList.toggle('on', k === si)); $$('#stD button').forEach((b, k) => b.classList.toggle('on', k === si)); $('#stN').textContent = SHOW[si][2]; $('#stT').textContent = SHOW[si][3]; }
+const startStage = () => { clearInterval(sTimer); if (!reduce) sTimer = setInterval(() => stageTo(si + 1), 3800); };
+stageTo(0); startStage();
+$('#stD').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { stageTo(+b.dataset.i); startStage(); } });
+$('#stage').addEventListener('click', e => { if (!e.target.closest('.dots')) location.hash = 'product-' + SHOW[si][4]; });
+$('#stage').addEventListener('mousemove', e => { if (reduce) return; const r = e.currentTarget.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; $('#tilt').style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 8}deg) translate(${x * 10}px,${y * 8}px)`; });
+$('#stage').addEventListener('mouseleave', () => $('#tilt').style.transform = '');
+$('#stage').style.cursor = 'pointer';
+const MQ = ['2,161 live SKUs', 'Single fittings or full bills of quantities', '2D technical drawings and 3D CAD', 'Instant technical datasheets', 'Commercial pricing for verified accounts', 'Quotations within 1 business day', 'Dispatch across Cairo, Giza and Alexandria', 'Excel and CSV BOQ import'];
+$('#mq').innerHTML = [...MQ, ...MQ].map(t => `<span>${t}</span>`).join('');
+$('#cats').innerHTML = E.CATS.map((c, i) => `<a class="card ct rv" style="transition-delay:${i * 60}ms" href="#catalog" data-g="c:${c.id}"><div class="ph">${P(c.id, c.name)}</div><div class="b"><div><b>${c.name}</b><small>${nf(c.count)} products</small></div><span class="ar"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></span></div></a>`).join('');
+$('#cats').addEventListener('click', e => { const a = e.target.closest('[data-g]'); if (a) { resetF(); st.grp = a.dataset.g; } });
+$('#sticky').insertAdjacentHTML('beforeend', SHOW.map((s, i) => `<div class="r ${i ? '' : 'on'}"><img src="img/${s[1]}.png" alt="${s[2]}"></div>`).join(''));
+$('#steps').innerHTML = SHOW.map((s, i) => `<div class="stp ${i ? '' : 'on'}" data-i="${i}"><div class="ph mimg"><img src="img/${s[1]}.png" alt=""></div><span class="n">${String(i + 1).padStart(2, '0')} / 06</span><h3>${s[2]}</h3><p>${s[3]}</p><div class="meta">${s[5].split(' · ').map(m => `<span>${m}</span>`).join('')}</div><div class="row"><a class="btn gold" href="#product-${s[4]}">View sizes</a><button class="btn" data-add="${s[4]}">Add dn 110</button></div></div>`).join('');
+$('#steps').addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (b) addQ(b.dataset.add, 1, b); });
+$('#bigImgs').innerHTML = SHOW.map(s => `<img src="img/${s[1]}.png" alt="${s[2]}">`).join('');
+let cur = 0;
+function story() {
+  const steps = $$('#steps .stp'); if (!steps.length) return; const mid = innerHeight * .5; let best = 0, bd = 1e9;
+  steps.forEach((s, i) => { const r = s.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = i; } });
+  if (best === cur && steps[best].classList.contains('on')) return; cur = best;
+  steps.forEach((s, i) => s.classList.toggle('on', i === best));
+  $$('#sticky .r').forEach((r, i) => r.classList.toggle('on', i === best));
+  $('#skN').textContent = String(best + 1).padStart(2, '0') + ' / 06'; $('#skS').textContent = SHOW[best][2]; $('#skR').style.width = ((best + 1) / SHOW.length * 100) + '%';
+}
+$('#skS').textContent = SHOW[0][2]; $('#skR').style.width = (100 / 6) + '%';
+$('#heroForm').addEventListener('submit', e => { e.preventDefault(); resetF(); st.q = $('#heroQ').value; location.hash = 'catalog'; if (st.view === 'catalog') { $('#cQ').value = st.q; renderCatalog(true); } });
+$$('.chips [data-q]').forEach(b => b.addEventListener('click', () => { $('#heroQ').value = b.dataset.q; $('#heroForm').requestSubmit(); }));
+/* BOQ */
+const SAMPLE = 'Line,Description,Code,Qty\n1,Elbow 90 dn110 PN16,G9P110C,24\n2,Tee dn110,TP110C,8\n3,Reducer 160x110,RP160C,6\n4,EF coupler dn110,EFC110C,40\n5,End cap dn110,CAP110C,4\n6,Valve chamber cover,VCX200,2';
+let boq = [];
+function readBoq(txt) { boq = []; txt.split(/\r?\n/).forEach((line, n) => { if (!line.trim() || (!n && /code/i.test(line))) return; const U = line.toUpperCase(), m = U.match(/\b[A-Z]{1,4}\d?[A-Z]?\d{3}[A-Z]?\b/), s = m && E.byCode(m[0]); const q = +((m ? line.slice(U.indexOf(m[0]) + m[0].length) : line).match(/\d+/) || [1])[0]; boq.push({ code: m ? m[0] : '—', s, q }); }); const ok = boq.filter(r => r.s).length; $('#boqSum').textContent = `${ok} of ${boq.length} lines matched`; $('#boqAdd').disabled = !ok; $('#boqT').innerHTML = boq.map((r, i) => `<tr class="in" style="animation-delay:${i * 50}ms"><td class="mono">${E.esc(r.code)}</td><td>${r.s ? E.esc(r.s.f.name) + ` <span style="color:var(--mute)">dn ${r.s.dn}</span>` : '<span style="color:var(--mute)">No Epsilon match</span>'}</td><td class="n">${r.q}</td><td>${r.s ? '<span class="ok">✓ Matched</span>' : '<span class="bad">Check line</span>'}</td></tr>`).join(''); }
+const drop = $('#drop');
+['dragenter', 'dragover'].forEach(v => drop.addEventListener(v, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(v => drop.addEventListener(v, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) f.text().then(readBoq); });
+$('#boqF').addEventListener('change', e => { const f = e.target.files[0]; if (f) f.text().then(readBoq); });
+$('#boqS').addEventListener('click', e => { e.preventDefault(); readBoq(SAMPLE); });
+$('#boqAdd').addEventListener('click', e => { const ok = boq.filter(r => r.s); ok.forEach(r => E.Q.add(r.s.code, r.q)); fly(e.currentTarget, ok[0].s.f); toast(`${ok.length} lines added to your quotation`); setTimeout(openDr, 650); });
+
+/* ---------- catalog ---------- */
+const TABS = [['all', 'All', 'elbow90'], ['c:pipes', 'Pipes', 'pipe'], ['spigot', 'Spigot', 'elbow90'], ['electrofusion', 'Electrofusion', 'efCoupler'], ['transition', 'Transition', 'trBrass'], ['fabricated', 'Fabricated', 'fabBend'], ['saddles', 'Saddles', 'tapTee'], ['c:flanges', 'Flanges', 'flange'], ['c:gaskets', 'Gaskets', 'gasket']];
+function resetF() { st.grp = 'all'; st.dn = null; st.pn = null; st.conn = null; st.q = ''; }
+const gp = g => g === 'all' ? () => true : g.startsWith('c:') ? f => f.cat === g.slice(2) : f => f.sub === g;
+function pass(f, skip, ms) { if (skip !== 'grp' && !gp(st.grp)(f)) return false; if (skip !== 'conn' && st.conn && f.conn !== st.conn) return false; if (skip !== 'pn' && st.pn && !f.cls.some(c => E.clsPN(c) === st.pn)) return false; if (skip !== 'dn' && st.dn && !famSizes(f).includes(st.dn)) return false; if (ms && !ms.has(f)) return false; return true; }
+function renderCatalog(anim) {
+  const r = st.q.trim() ? E.search(st.q) : null, ms = r ? new Set(r.fams) : null, qp = r && r.p;
+  const list = E.F.filter(f => pass(f, null, ms)); const sum = fs => fs.reduce((a, f) => a + f.count, 0);
+  $('#tabs').innerHTML = TABS.map(([id, n, img]) => `<button class="tb" data-g="${id}" aria-pressed="${st.grp === id}"><span class="ph">${P(img)}</span>${n} <small>${nf(sum(E.F.filter(f => pass(f, 'grp', ms) && gp(id)(f))))}</small></button>`).join('');
+  const gName = (TABS.find(t => t[0] === st.grp) || [0, E.sub(st.grp.replace('c:', ''))?.name || 'All'])[1];
+  $('#cT').textContent = st.grp === 'all' ? 'Product catalog' : gName; $('#cCrumb').textContent = st.grp === 'all' ? 'Catalog' : 'Catalog / ' + gName;
+  $('#cM').textContent = `${nf(sum(list))} products in ${list.length} ${list.length === 1 ? 'family' : 'families'}`;
+  const dnOK = new Set(E.F.filter(f => pass(f, 'dn', ms)).flatMap(famSizes));
+  $('#popDn').innerHTML = E.DN.map(d => `<button data-dn="${d}" aria-pressed="${st.dn === d}" ${dnOK.has(d) ? '' : 'disabled'}>${d}</button>`).join('');
+  $('#popPn').innerHTML = [6, 10, 16, 20, 25].map(x => `<button data-pn="${x}" aria-pressed="${st.pn === x}">PN ${x}<span>${nf(sum(E.F.filter(f => pass(f, 'pn', ms) && f.cls.some(c => E.clsPN(c) === x))))}</span></button>`).join('');
+  $('#popCn').innerHTML = [...new Set(E.F.map(f => f.conn))].map(c => `<button data-cn="${c}" aria-pressed="${st.conn === c}">${c}<span>${nf(sum(E.F.filter(f => pass(f, 'conn', ms) && f.conn === c)))}</span></button>`).join('');
+  $('#ddDn').textContent = st.dn ? 'dn ' + st.dn : 'Pipe size'; $('#ddDn').classList.toggle('on', !!st.dn);
+  $('#ddPn').textContent = st.pn ? 'PN ' + st.pn : 'Pressure class'; $('#ddPn').classList.toggle('on', !!st.pn);
+  $('#ddCn').textContent = st.conn || 'Joining'; $('#ddCn').classList.toggle('on', !!st.conn);
+  const ch = []; if (st.q.trim()) ch.push(['q', `“${st.q.trim()}”`]); if (st.dn) ch.push(['dn', 'dn ' + st.dn]); if (st.pn) ch.push(['pn', 'PN ' + st.pn]); if (st.conn) ch.push(['cn', st.conn]);
+  $('#act').innerHTML = ch.map(([k, l]) => `<button data-rm="${k}">${E.esc(l)} <span aria-hidden="true">×</span></button>`).join('') + (ch.length ? '<button class="clr" data-rm="all">Clear all</button>' : '');
+  const g = $('#grid'); g.classList.toggle('list', st.lay === 'list');
+  const wantDn = st.dn || (qp && qp.dn[0]), wantPn = st.pn || (qp && qp.pn);
+  const html = list.length ? list.map(f => { const c = E.pickCls(f, { pn: wantPn, sdr: qp && qp.sdr }), sz = E.sizes(f, c), dn = wantDn && sz.includes(wantDn) ? wantDn : defDn(f, c); return `<a class="card pc" data-k="${f.id}" href="#product-${E.code(f, dn, c)}"><div class="ph"><span class="tag">${f.subName}</span>${P(f, f.name)}<button class="btn gold qv" data-qv="${f.id}">Quick view</button></div><div class="b"><b>${E.esc(f.name)}</b><span class="r">dn ${f.dn[0]}–${f.dn[1]} mm · ${f.conn}</span><div class="pns">${[...new Set(f.cls.map(E.clsPN))].sort((a, b) => a - b).map(x => `<span class="${x === wantPn ? 'on' : ''}">PN ${x}</span>`).join('')}</div><div class="ft"><em style="font-style:normal;color:var(--mute)">${f.count} sizes</em><span>View sizes →</span></div></div></a>`; }).join('')
+    : `<div class="card none" data-k="none"><h3>No products match</h3><p>Try another size or clear a filter.</p><button class="btn" data-rm="all">Clear all filters</button></div>`;
+  anim ? E.flip(g, () => g.innerHTML = html) : (g.innerHTML = html);
+}
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; st.grp = b.dataset.g; renderCatalog(true); b.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); });
+$('#tools').addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return; const dd = t.parentElement.classList.contains('dd') ? t.parentElement : null;
+  if (dd) { const was = dd.classList.contains('open'); $$('.dd').forEach(x => x.classList.remove('open')); if (!was) dd.classList.add('open'); return; }
+  if (t.dataset.dn) st.dn = st.dn === +t.dataset.dn ? null : +t.dataset.dn; else if (t.dataset.pn) st.pn = st.pn === +t.dataset.pn ? null : +t.dataset.pn; else if (t.dataset.cn) st.conn = st.conn === t.dataset.cn ? null : t.dataset.cn; else if (t.dataset.lay) { st.lay = t.dataset.lay; $$('[data-lay]').forEach(x => x.setAttribute('aria-pressed', x === t)); } else return;
+  $$('.dd').forEach(x => x.classList.remove('open')); renderCatalog(true);
+});
+document.addEventListener('click', e => { if (!e.target.closest('.dd')) $$('.dd.open').forEach(x => x.classList.remove('open')); });
+function rm(e) { const b = e.target.closest('[data-rm]'); if (!b) return; e.preventDefault(); const k = b.dataset.rm; if (k === 'all') { resetF(); $('#cQ').value = ''; } else if (k === 'q') { st.q = ''; $('#cQ').value = ''; } else if (k === 'dn') st.dn = null; else if (k === 'pn') st.pn = null; else if (k === 'cn') st.conn = null; renderCatalog(true); }
+$('#act').addEventListener('click', rm);
+$('#grid').addEventListener('click', e => { const q = e.target.closest('[data-qv]'); if (q) { e.preventDefault(); openQV(q.dataset.qv); return; } rm(e); });
+$('#cQ').addEventListener('input', e => { clearTimeout(st.qt); st.qt = setTimeout(() => { st.q = e.target.value; renderCatalog(true); }, 130); });
+/* quick view */
+function openQV(id, dn, c) { const f = E.fam(id); c = c || E.pickCls(f, { pn: st.pn }); dn = dn || (st.dn && E.sizes(f, c).includes(st.dn) ? st.dn : defDn(f, c)); st.qv = { f, dn, c, qty: st.qv && st.qv.f === f ? st.qv.qty : 1 }; renderQV(); $('#qvp').classList.add('open'); $('#scrim').classList.add('on'); }
+function renderQV() {
+  const { f, dn, c, qty } = st.qv, code = E.code(f, dn, c), d = E.dims(f, dn, c), all = famSizes(f), av = f.cls.filter(x => E.sizes(f, x).includes(dn));
+  const first = !$('#qvp .bd') || $('#qvp').dataset.f !== f.id;
+  if (first) { $('#qvp').dataset.f = f.id; $('#qvp').innerHTML = `<div class="ph">${P(f, f.name)}<button class="x" id="qvx" aria-label="Close">${E.ic('x', 18)}</button></div><div class="bd"><span class="eyebrow">${f.subName}</span><h3>${E.esc(f.name)}</h3><span class="code" id="qvCode"></span><div style="font-size:13.5px;color:var(--mute)" id="qvD"></div><h4>Pipe size, dn mm<span>${all.length} sizes</span></h4><div class="dnc" id="qvDn"></div><h4>Pressure class</h4><div class="cls" id="qvC"></div></div><div class="ft"><div class="qty"><button data-qq="-1" aria-label="Fewer">−</button><input id="qvQ" value="1" inputmode="numeric" aria-label="Quantity"><button data-qq="1" aria-label="More">+</button></div><button class="btn gold" id="qvAdd">Add to quotation</button><a class="btn" id="qvOpen">Full page</a></div>`; }
+  roll($('#qvCode'), code); $('#qvD').textContent = `${E.clsLabel(c)} · h ${d.h} mm · z ${d.z} mm · ${d.w} kg`;
+  $('#qvDn').innerHTML = all.map(x => `<button data-qdn="${x}" aria-pressed="${x === dn}" class="${E.sizes(f, c).includes(x) ? '' : 'na'}">${x}</button>`).join('');
+  $('#qvC').innerHTML = f.cls.map(x => `<button data-qc="${x}" aria-pressed="${x === c}" ${av.includes(x) ? '' : 'disabled'}>${E.clsLabel(x)}</button>`).join('');
+  $('#qvQ').value = qty; $('#qvOpen').href = '#product-' + code;
+}
+$('#qvp').addEventListener('click', e => { const b = e.target.closest('button,a'); if (!b || !st.qv) return; const q = st.qv;
+  if (b.id === 'qvx') closeQV(); else if (b.dataset.qdn) { q.dn = +b.dataset.qdn; q.c = fixCls(q.f, q.dn, q.c); renderQV(); } else if (b.dataset.qc && !b.disabled) { q.c = b.dataset.qc; renderQV(); } else if (b.dataset.qq) { q.qty = Math.max(1, q.qty + +b.dataset.qq); $('#qvQ').value = q.qty; } else if (b.id === 'qvAdd') { addQ(E.code(q.f, q.dn, q.c), q.qty, $('#qvp .ph img')); } else if (b.id === 'qvOpen') closeQV(); });
+$('#qvp').addEventListener('input', e => { if (e.target.id === 'qvQ' && st.qv) st.qv.qty = Math.max(1, parseInt(e.target.value) || 1); });
+function closeQV() { $('#qvp').classList.remove('open'); if (!$('#dr').classList.contains('open')) $('#scrim').classList.remove('on'); }
+
+/* ---------- product ---------- */
+function setP(dn, c) { st.pdn = dn; st.pc = c; history.replaceState(null, '', '#product-' + E.code(E.fam(st.pf), dn, c)); renderProduct(false); }
+function renderProduct(full) {
+  const f = E.fam(st.pf), all = famSizes(f), code = E.code(f, st.pdn, st.pc), d = E.dims(f, st.pdn, st.pc), av = f.cls.filter(c => E.sizes(f, c).includes(st.pdn));
+  document.title = code + ' ' + f.name;
+  $('#pCrumb').innerHTML = `<a href="#home">Home</a>/<a href="#catalog" data-pg="c:${f.cat}">${E.CATS.find(c => c.id === f.cat).name}</a>/<a href="#catalog" data-pg="${f.sub}">${f.subName}</a>/<b style="color:var(--ink);font-weight:600">${E.esc(f.name)}</b>`;
+  if (full) {
+    const views = []; if (RENDER[f.id]) views.push(['r', `<img src="img/${RENDER[f.id]}.png" alt="${E.esc(f.name)} render">`, `<img src="img/${RENDER[f.id]}.png" alt="">`]); views.push(['p', P(f, f.name), P(f)]); views.push(['t', '<div class="tech" id="pTech" style="width:100%;height:100%"></div>', '<svg width="40" height="30" viewBox="0 0 40 30" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 26V14a8 8 0 0 1 8-8h16v8H16v12z"/><path d="M4 28h32M36 4v24" stroke-dasharray="2 2"/></svg>']);
+    st.pv = 0; $('#pMain').innerHTML = views.map((v, i) => `<div class="${i ? '' : 'on'} ${v[0] === 't' ? 'tech' : ''}">${v[1]}</div>`).join(''); $('#pTh').innerHTML = views.map((v, i) => `<button aria-pressed="${!i}" data-pv="${i}" aria-label="${v[0] === 'r' ? '3D render' : v[0] === 'p' ? 'Photo' : '2D drawing'}">${v[2]}</button>`).join('') + '<span style="margin-left:auto;align-self:center;font-size:12.5px;color:var(--mute)">' + (RENDER[f.id] ? '3D · Photo · 2D' : 'Photo · 2D') + '</span>';
+    $('#pPill').textContent = f.conn; st.qty = 1;
+    $('#pi').innerHTML = `<span class="eyebrow">${f.subName}</span><h1>${E.esc(f.name)}</h1><div class="pcode"><span id="pDn"></span><span class="k" id="pK"></span><button id="pCopy">Copy code</button></div><p class="ds">${E.esc(f.desc)} Match the dn and SDR of the mating pipe.</p>
+      <div class="pk"><h4>Pipe size, dn mm<span>${all.length} sizes</span></h4><div class="dnc" id="pDnc"></div><h4>Pressure class<span id="pAv"></span></h4><div class="cls" id="pCls"></div></div>
+      <div class="kv" id="pKv"></div>
+      <div class="lock"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#8f6a22" stroke-width="1.6" style="flex:none"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M7 9V6a3 3 0 0 1 6 0v3"/></svg><span><b>List pricing.</b> Trade pricing appears once Epsilon verifies your account. <a href="#apply" data-toast="Prototype: this opens the trade account application.">Apply for trade pricing</a></span></div>
+      <div class="buy"><div class="qty"><button id="qm" aria-label="Fewer">−</button><input id="qv" value="1" inputmode="numeric" aria-label="Quantity"><button id="qp" aria-label="More">+</button></div><button class="btn gold" id="pAdd">Add to quotation</button></div>
+      <div class="dl"><button data-toast="Prototype: the datasheet PDF downloads here."><span class="f">PDF</span><div><b>Technical datasheet</b><span>A4, for submittals</span></div></button><button data-toast="Sign in as a registered engineer to unlock CAD files."><span class="f">CAD</span><div><b>2D and 3D models</b><span>STEP · IGES · DWG</span></div></button></div>`;
+  }
+  $('#pDn').textContent = `dn ${st.pdn} mm · code`; roll($('#pK'), code);
+  $('#pDnc').innerHTML = all.map(x => `<button data-dn="${x}" aria-pressed="${x === st.pdn}" class="${E.sizes(f, st.pc).includes(x) ? '' : 'na'}">${x}</button>`).join('');
+  $('#pCls').innerHTML = f.cls.map(c => `<button data-c="${c}" aria-pressed="${c === st.pc}" ${av.includes(c) ? '' : 'disabled'}>${E.clsLabel(c)}</button>`).join('');
+  $('#pAv').textContent = `${av.length} of ${f.cls.length} made in dn ${st.pdn}`;
+  $('#pKv').innerHTML = [['Weight', d.w + ' kg'], ['Height h', d.h + ' mm'], ['z dimension', d.z + ' mm']].map(([a, b]) => `<div class="card"><span>${a}</span><b>${b}</b></div>`).join('');
+  const tech = $('#pTech'); if (tech) tech.innerHTML = E.tech(f, d, st.pdn);
+  const list = E.skus(f); $('#altSub').textContent = `${list.length} SKUs in this family. Tap a row to switch.`;
+  $('#alt').innerHTML = `<thead><tr><th>Code</th><th>dn</th><th>Class</th><th>Weight</th></tr></thead><tbody>${list.map(s => `<tr data-alt="${s.code}" class="${s.code === code ? 'cur' : ''}"><td class="mono">${s.code}</td><td>${s.dn}</td><td>${E.clsLabel(s.c)}</td><td>${E.dims(f, s.dn, s.c).w} kg</td></tr>`).join('')}</tbody>`;
+  const c2 = $('#alt tr.cur'); if (c2) { const w = $('.altw'); w.scrollTop = c2.offsetTop - w.clientHeight / 2; }
+  $('#spec').innerHTML = [['Item code', code], ['Nominal diameter', st.pdn + ' mm'], ['Pressure class', E.clsLabel(st.pc)], ['Material', f.cat === 'flanges' ? 'Coated steel or ductile iron' : f.cat === 'gaskets' ? 'EPDM rubber' : 'PE100, high-density polyethylene'], ['Joining method', f.conn], ['Standards', 'ISO 4427 · EN 12201']].map(([a, b]) => `<tr><th>${a}</th><td>${E.esc(b)}</td></tr>`).join('');
+  const rel = ['elbow90', 'tee90', 'reducerL', 'capL', 'stubL', 'efCoupler', 'flZinc', 'gasket'].filter(x => x !== f.id).map(E.fam).map(g => { const c = g.cls.includes(st.pc) ? st.pc : E.pickCls(g, { pn: E.clsPN(st.pc) }); return E.sizes(g, c).includes(st.pdn) ? { g, c, code: E.code(g, st.pdn, c) } : null; }).filter(Boolean).slice(0, 4);
+  $('#relT').textContent = `Completes the joint at dn ${st.pdn}`;
+  $('#rel').innerHTML = rel.map(r => `<a class="card pc" href="#product-${r.code}"><div class="ph">${P(r.g, r.g.name)}</div><div class="b"><b>${E.esc(r.g.name)}</b><span class="r mono">${r.code} · ${E.clsLabel(r.c)}</span><div class="ft"><span>View →</span><button class="btn" style="min-height:34px;font-size:12.5px" data-radd="${r.code}">+ Add</button></div></div></a>`).join('');
+  $('#sbImg').innerHTML = P(f); $('#sbC').textContent = code; $('#sbN').textContent = `${f.name} · dn ${st.pdn} · ${E.clsLabel(st.pc)}`;
+}
+$('#pi').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const f = E.fam(st.pf);
+  if (b.dataset.dn) { const dn = +b.dataset.dn, c = fixCls(f, dn, st.pc); if (c !== st.pc) toast(`Switched to ${E.clsLabel(c)}: ${E.clsLabel(st.pc)} isn't made in dn ${dn}`); setP(dn, c); }
+  else if (b.dataset.c && !b.disabled) setP(st.pdn, b.dataset.c);
+  else if (b.id === 'qm' || b.id === 'qp') { st.qty = Math.max(1, st.qty + (b.id === 'qp' ? 1 : -1)); $('#qv').value = st.qty; }
+  else if (b.id === 'pAdd') { addQ(E.code(f, st.pdn, st.pc), st.qty, $('#pMain')); b.textContent = 'Added ✓'; setTimeout(() => b.textContent = 'Add to quotation', 1300); }
+  else if (b.id === 'pCopy') { const c = E.code(f, st.pdn, st.pc); navigator.clipboard?.writeText(c).then(() => toast(c + ' copied'), () => toast(c)); } });
+$('#pi').addEventListener('input', e => { if (e.target.id === 'qv') st.qty = Math.max(1, parseInt(e.target.value) || 1); });
+$('#pTh').addEventListener('click', e => { const b = e.target.closest('[data-pv]'); if (!b) return; const i = +b.dataset.pv; $$('#pTh [data-pv]').forEach(x => x.setAttribute('aria-pressed', x === b)); $$('#pMain>div').forEach((x, k) => x.classList.toggle('on', k === i)); });
+$('#alt').addEventListener('click', e => { const r = e.target.closest('[data-alt]'); if (r) { const s = E.byCode(r.dataset.alt); setP(s.dn, s.c); } });
+$('#rel').addEventListener('click', e => { const a = e.target.closest('[data-radd]'); if (a) { e.preventDefault(); addQ(a.dataset.radd, 1, a); } });
+$('#pCrumb').addEventListener('click', e => { const a = e.target.closest('[data-pg]'); if (a) { resetF(); st.grp = a.dataset.pg; } });
+$('#sbAdd').addEventListener('click', e => addQ(E.code(E.fam(st.pf), st.pdn, st.pc), st.qty, e.currentTarget));
+
+/* ---------- search palette ---------- */
+let psel = 0;
+const openPal = () => { openMega(false); $('#ov').classList.add('on'); $('#pI').value = ''; renderPal(); setTimeout(() => $('#pI').focus(), 30); };
+const closePal = () => $('#ov').classList.remove('on');
+const items = () => $$('#pR .it'), mark = () => items().forEach((x, i) => x.classList.toggle('sel', i === psel));
+function renderPal() {
+  const v = $('#pI').value, R = $('#pR'); psel = 0;
+  if (!v.trim()) { R.innerHTML = '<div class="g">Categories</div>' + TABS.slice(1).map(([id, n, img]) => `<div class="it" data-g="${id}"><div class="ph">${P(img)}</div><div><b>${n}</b><span>Open in catalog</span></div><span class="k">↵</span></div>`).join('') + '<div class="g">Try</div>' + ['elbow 110 PN16', 'reducer 160', 'G9P050H'].map(q => `<div class="it" data-q="${q}"><div class="ph">${P('elbow45')}</div><div><b>${q}</b><span>Example search</span></div><span class="k">↵</span></div>`).join(''); mark(); return; }
+  const r = E.search(v), p = r.p, ch = []; if (p && !p.code) { p.kw.forEach(k => ch.push(k.trim())); if (p.angle) ch.push(p.angle + '°'); if (p.dn.length) ch.push('dn ' + p.dn[0]); if (p.pn) ch.push('PN ' + p.pn); }
+  let h = ch.length ? `<div class="g">Understood ${ch.map(c => `<span class="chip">${E.esc(c)}</span>`).join('')}</div>` : '';
+  if (r.skus.length) h += '<div class="g">Products</div>' + r.skus.map(s => `<div class="it" data-code="${s.code}"><div class="ph">${P(s.f)}</div><div><b>${E.esc(s.f.name)}</b><span>dn ${s.dn} · ${E.clsLabel(s.c)}</span></div><span class="k">${s.code}</span></div>`).join('');
+  if (r.fams.length) h += '<div class="g">Families</div>' + r.fams.slice(0, 5).map(f => `<div class="it" data-fq="${f.id}"><div class="ph">${P(f)}</div><div><b>${E.esc(f.name)}</b><span>${f.subName} · dn ${f.dn[0]}–${f.dn[1]}</span></div><span class="k">${f.count}</span></div>`).join('') + `<div class="it" data-all><div class="ph">${P('pipe')}</div><div><b>Show all results in catalog</b><span>Filter by “${E.esc(v)}”</span></div><span class="k">→</span></div>`;
+  R.innerHTML = h || `<div class="none">No match for “${E.esc(v)}”. Try a type with a size, or an item code.</div>`; mark();
+}
+function act(it, add) { if (!it) return; const v = $('#pI').value; if (it.dataset.q) { $('#pI').value = it.dataset.q; renderPal(); return; } closePal();
+  if (it.dataset.g) { resetF(); st.grp = it.dataset.g; location.hash = 'catalog'; if (st.view === 'catalog') renderCatalog(true); }
+  else if (it.dataset.code) { if (add) addQ(it.dataset.code, 1, $('#sbtn')); else location.hash = 'product-' + it.dataset.code; }
+  else if (it.dataset.fq) { const f = E.fam(it.dataset.fq), p = E.parse(v), c = E.pickCls(f, p), sz = E.sizes(f, c), dn = p.dn[0] && sz.includes(p.dn[0]) ? p.dn[0] : defDn(f, c); location.hash = 'product-' + E.code(f, dn, c); }
+  else if (it.dataset.all !== undefined) { resetF(); st.q = v; $('#cQ').value = v; location.hash = 'catalog'; if (st.view === 'catalog') renderCatalog(true); } }
+$('#pI').addEventListener('input', renderPal);
+$('#pI').addEventListener('keydown', e => { const n = items().length; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); psel = (psel + (e.key === 'ArrowDown' ? 1 : -1) + n) % n; mark(); items()[psel]?.scrollIntoView({ block: 'nearest' }); } else if (e.key === 'Enter') { e.preventDefault(); act(items()[psel], e.shiftKey); } });
+$('#pR').addEventListener('click', e => act(e.target.closest('.it')));
+$('#ov').addEventListener('click', e => { if (e.target.id === 'ov') closePal(); });
+$('#sbtn').addEventListener('click', openPal);
+document.addEventListener('keydown', e => { if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName))) { e.preventDefault(); openPal(); } if (e.key === 'Escape') { closePal(); closeDr(); closeQV(); openMega(false); } });
+
+/* ---------- quotation ---------- */
+let qs = 'list';
+const renderQv = E.bindQuote({ root: $('#dr'), body: $('#drb'), foot: $('#drf'), get: () => qs, set: v => qs = v, close: () => closeDr(), toast });
+function renderQ() { $('#qn').textContent = E.Q.count(); $('#drN').textContent = E.Q.items.length ? `${E.Q.items.length} lines · ${E.Q.count()} pieces` : 'Nothing added yet'; renderQv(); }
+const openDr = () => { closeQV(); $('#dr').classList.add('open'); $('#scrim').classList.add('on'); renderQ(); };
+const closeDr = () => { $('#dr').classList.remove('open'); if (!$('#qvp').classList.contains('open')) $('#scrim').classList.remove('on'); if (qs === 'done') qs = 'list'; };
+$('#drHi').innerHTML = E.ic('doc', 18); $('#drx').innerHTML = E.ic('x', 18);
+$('#qbtn').addEventListener('click', openDr); $('#drx').addEventListener('click', closeDr);
+$('#scrim').addEventListener('click', () => { closeDr(); closeQV(); $('#mob').classList.remove('open'); $('#scrim').classList.remove('on'); });
+document.addEventListener('quote', () => { $('#qn').textContent = E.Q.count(); if (!reduce) $('#qn').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.35)' }, { transform: 'scale(1)' }], { duration: 350 }); if ($('#dr').classList.contains('open') && qs !== 'done') renderQ(); });
+document.addEventListener('click', e => { const t = e.target.closest('[data-toast]'); if (t) { e.preventDefault(); toast(t.dataset.toast); } });
+
+/* ---------- reveal + router ---------- */
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
+const watch = () => $$('.view.on .rv:not(.in)').forEach(el => reduce ? el.classList.add('in') : io.observe(el));
+function show(v, after) {
+  const cur = st.view && $('#v-' + st.view), nx = $('#v-' + v);
+  $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === v));
+  const swap = () => { $$('.view').forEach(x => x.classList.toggle('on', x === nx)); st.view = v; after && after(); scrollTo(0, 0); watch(); onScroll(); if (!reduce) nx.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' }); };
+  if (st.view === v) { after && after(); watch(); return; }
+  if (cur && !reduce) cur.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150 }).onfinish = swap; else swap();
+}
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1)) || 'home'; closePal(); closeDr(); closeQV(); openMega(false);
+  if (h.startsWith('product-')) { const s = E.byCode(h.slice(8)); if (s) { const full = st.view !== 'product' || st.pf !== s.f.id; st.pf = s.f.id; st.pdn = s.dn; st.pc = s.c; show('product', () => renderProduct(full)); if (!full) renderProduct(false); return; } }
+  if (h === 'catalog') { show('catalog', () => { $('#cQ').value = st.q; renderCatalog(false); }); return; }
+  if (h === 'apply') return;
+  document.title = 'Epsilon Concept E';
+  show('home', () => { if (h === 'how' || h === 'boq') setTimeout(() => $('#' + h).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }), 60); });
+}
+addEventListener('hashchange', route);
+renderQ(); route();
+}
+</script>
+</body>
+</html>
